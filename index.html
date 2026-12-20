@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="intro" aria-labelledby="page-title">
+  <h1 id="page-title">최신 글 <small>{{ site.posts | size }}편</small></h1>
+  <p>{{ site.description | escape }}</p>
+</section>
+<ol class="latest" role="list">
+  {% for post in site.posts %}
+  <li>
+    <a class="entry{% unless post.cover and post.cover != '' %} text-only{% endunless %}" href="{{ post.url | relative_url }}">
+      <div>
+        <div class="byline">
+          <span>{{ post.series | escape }}{% if post.episode != '' %} #{{ post.episode }}{% endif %}</span>
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y. %m. %d' }}</time>
+        </div>
+        <h2>{{ post.title | escape }}</h2>
+        <p>{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 125 | escape }}</p>
+        {% if post.tags.size > 0 %}<ul class="tags" aria-label="주제">{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {% if post.cover and post.cover != '' %}
+      <div class="cover"><img src="{{ post.cover | relative_url }}" alt="" {% unless forloop.first %}loading="lazy"{% endunless %}></div>
+      {% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+<a class="all-posts" href="{{ '/games/' | relative_url }}">게임별로 첫 글부터 읽기 <span aria-hidden="true">→</span></a>

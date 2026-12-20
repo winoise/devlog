@@ -1,0 +1,24 @@
+---
+layout: default
+title: 게임별 보기
+permalink: /games/
+---
+<section class="intro">
+  <h1>게임별 보기</h1>
+  <p>게임마다 첫 글부터 차례대로 모았습니다.</p>
+</section>
+{% assign games = site.posts | group_by: 'series' %}
+{% for game in games %}
+<section class="series">
+  <h2>{{ game.name | escape }} <small>{{ game.items | size }}편</small></h2>
+  <ol role="list">
+    {% for post in game.items reversed %}
+    <li><a class="series-link" href="{{ post.url | relative_url }}">
+      <span class="number">#{{ post.episode | default: forloop.index }}</span>
+      <strong>{{ post.title | escape }}</strong>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y. %m. %d' }}</time>
+    </a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}

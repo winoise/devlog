@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<article>
+  <header class="post-heading">
+    <div class="byline">
+      <a href="{{ '/games/' | relative_url }}">{{ page.series | escape }}{% if page.episode != '' %} #{{ page.episode }}{% endif %}</a>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y년 %m월 %d일' }}</time>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.tags.size > 0 %}<ul class="tags" aria-label="주제">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+{% assign series = site.posts | where: 'series', page.series | reverse %}
+<nav class="read-more" aria-label="같은 게임의 다른 글">
+  {% for item in series %}
+    {% if item.url == page.url %}
+      {% unless forloop.first %}
+      {% assign before = forloop.index0 | minus: 1 %}
+      {% assign prev = series[before] %}
+      <a href="{{ prev.url | relative_url }}" rel="prev"><span>← 이전 글</span><strong>{{ prev.title | escape }}</strong></a>
+      {% endunless %}
+      {% unless forloop.last %}
+      {% assign after = forloop.index0 | plus: 1 %}
+      {% assign next = series[after] %}
+      <a href="{{ next.url | relative_url }}" rel="next"><span>다음 글 →</span><strong>{{ next.title | escape }}</strong></a>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+  <a class="back-list" href="{{ '/' | relative_url }}">글 목록으로</a>
+</nav>
+<dialog id="viewer" aria-label="게임 화면 확대">
+  <div class="view-bar"><span id="view-label"></span><button autofocus type="button" id="view-close">닫기 ×</button></div>
+  <img id="view-image" alt="">
+  <div class="controls">
+    <button type="button" id="view-prev">← 이전</button><span aria-live="polite" id="view-count"></span><button type="button" id="view-next">다음 →</button>
+  </div>
+</dialog>
+<script defer src="{{ '/assets/viewer.js' | relative_url }}"></script>

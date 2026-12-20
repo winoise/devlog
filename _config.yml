@@ -1,0 +1,23 @@
+title: "게임 개발일지"
+description: "게임을 만들며 마주친 문제와 플레이테스트에서 찾은 답을 기록합니다."
+lang: ko-KR
+timezone: Asia/Seoul
+url: "https://winoise.github.io"
+baseurl: "/devlog"
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      series: "개발 노트"
+      cover: ""
+      summary: ""
+      episode: ""
+      tags: []
+exclude: ["README.md", "Gemfile", "Gemfile.lock", "vendor"]

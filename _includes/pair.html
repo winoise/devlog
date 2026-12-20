@@ -1,0 +1,14 @@
+<div class="pair{% if include.board == 'yes' %} boards{% endif %}">
+  <figure>
+    <a class="shot" href="{{ include.left | relative_url }}" title="확대해서 보기">
+      <img src="{{ include.left | relative_url }}" loading="lazy" alt="{{ include.left_alt | escape }}">
+    </a>
+    <figcaption>{{ include.left_label | escape }}</figcaption>
+  </figure>
+  <figure>
+    <a class="shot" href="{{ include.right | relative_url }}" title="확대해서 보기">
+      <img src="{{ include.right | relative_url }}" loading="lazy" alt="{{ include.right_alt | escape }}">
+    </a>
+    <figcaption>{{ include.right_label | escape }}</figcaption>
+  </figure>
+</div>
