@@ -12,7 +12,7 @@
     image.replaceWith(link);
     link.append(image);
   }
-  const shots = Array.from(document.querySelectorAll(".prose a.shot"));
+  const shots = Array.from(document.querySelectorAll(".prose a.shot, [data-zoom]"));
   if (shots.length === 0) return;
   const display = document.getElementById("view-image");
   const label = document.getElementById("view-label");

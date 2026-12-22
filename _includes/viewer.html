@@ -1,0 +1,8 @@
+<dialog id="viewer" aria-label="이미지 확대">
+  <div class="view-bar"><span id="view-label"></span><button autofocus type="button" id="view-close">닫기 ×</button></div>
+  <img id="view-image" alt="">
+  <div class="controls">
+    <button type="button" id="view-prev">← 이전</button><span aria-live="polite" id="view-count"></span><button type="button" id="view-next">다음 →</button>
+  </div>
+</dialog>
+<script defer src="{{ '/assets/viewer.js' | relative_url }}?v=2"></script>

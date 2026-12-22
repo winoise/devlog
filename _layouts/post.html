@@ -30,13 +30,6 @@ layout: default
       {% endunless %}
     {% endif %}
   {% endfor %}
-  <a class="back-list" href="{{ '/' | relative_url }}">글 목록으로</a>
+  <a class="back-list" href="{{ '/posts/' | relative_url }}">글 목록으로</a>
 </nav>
-<dialog id="viewer" aria-label="게임 화면 확대">
-  <div class="view-bar"><span id="view-label"></span><button autofocus type="button" id="view-close">닫기 ×</button></div>
-  <img id="view-image" alt="">
-  <div class="controls">
-    <button type="button" id="view-prev">← 이전</button><span aria-live="polite" id="view-count"></span><button type="button" id="view-next">다음 →</button>
-  </div>
-</dialog>
-<script defer src="{{ '/assets/viewer.js' | relative_url }}"></script>
+{% include viewer.html %}

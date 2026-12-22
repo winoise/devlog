@@ -1,0 +1,15 @@
+<a class="row{% if post.cover == '' %} text-only{% endif %}" href="{{ post.url | relative_url }}">
+  {% if post.cover and post.cover != '' %}
+  <div class="thumb{% if post.cover contains 'cctv-causes.png' %} t09{% endif %}">
+    <img src="{{ post.cover | relative_url }}" alt="" loading="lazy">
+  </div>
+  {% endif %}
+  <div class="info">
+    <div class="meta">
+      <span>{{ post.series | escape }}{% if post.episode != '' %} #{{ post.episode }}{% endif %}</span>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y. %m. %d' }}</time>
+    </div>
+    <h3>{{ post.title | escape }}</h3>
+    <p>{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 125 | escape }}</p>
+  </div>
+</a>

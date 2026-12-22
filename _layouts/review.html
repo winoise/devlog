@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article>
+  <header class="post-heading">
+    <a class="link" href="{{ '/reviews/' | relative_url }}">← 게임 리뷰</a>
+    <h1>{{ page.title | escape }}</h1>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y. %m. %d' }}</time>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
+{% include viewer.html %}

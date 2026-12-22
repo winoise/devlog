@@ -1,0 +1,23 @@
+---
+layout: default
+title: "게임 리뷰"
+permalink: /reviews/
+description: "게임 개발자의 시선으로 기억에 남은 장면과 그 장면을 만든 규칙을 살펴봅니다."
+---
+
+<div class="narrow notes">
+<span class="eyebrow">GAME REVIEWS</span>
+<h1>게임 리뷰</h1>
+<p class="sub">플레이하다 손이 멈춘 순간을 하나 고르고, 어떤 규칙이 그 순간을 만들었는지 살펴봅니다.</p>
+{% assign reviews = site.pages | where: 'layout', 'review' | sort: 'date' | reverse %}
+{% for review in reviews %}
+  <a class="review-link" href="{{ review.url | relative_url }}"><h2>{{ review.title | escape }}</h2><p>{{ review.summary | escape }}</p></a>
+{% else %}
+<h2>첫 리뷰를 준비하고 있어요</h2>
+<p>다음 두 가지 질문을 눈여겨보고 있습니다.</p>
+<div class="boxes">
+<section class="card"><span class="eyebrow">01　/　미니 메트로</span><h3>복잡한 노선도에서 가장 급한 역은 어떻게 눈에 띌까?</h3><p>처음 시선이 향한 곳과 실제로 손본 노선을 기록합니다. 닭대가리에서 빨간 X를 보고 길을 바꾼 순간과 연결해 봅니다.</p><a href="{{ '/posts/birdbrain-01/' | relative_url }}">관련 개발일지 1편 →</a></section>
+<section class="card"><span class="eyebrow">02　/　오버쿡드! 2</span><h3>친구와 부딪혔을 때 언제 웃고 언제 답답해질까?</h3><p>서로 길을 비켜 준 순간과 같은 실수를 반복한 순간을 비교합니다. 다음 시도에 무엇을 바꿀 수 있었는지 살펴봅니다.</p><a href="{{ '/posts/birdbrain-08/' | relative_url }}">관련 개발일지 8편 →</a></section>
+</div>
+{% endfor %}
+</div>

@@ -1,0 +1,28 @@
+---
+layout: default
+title: "닭대가리"
+permalink: /games/birdbrain/
+description: "닭들이 일할 주방을 설계하고 동선을 그리는 식당 경영 퍼즐입니다."
+cover: "/assets/diner.webp"
+---
+<div class="narrow">
+<span class="eyebrow">GAME　/　개발 중</span>
+<h1>닭대가리</h1><p class="sub">닭들이 일할 주방을 설계하고 동선을 그리는 식당 경영 퍼즐입니다. 플레이어가 문제를 발견하고 다음 날의 주방을 스스로 바꾸게 하려면 무엇을 보여 줘야 할까요?</p>
+<section class="feature">
+<div><span class="eyebrow">01　/　플레이테스트</span><h2>열두 번 부딪혔는데<br>왜 X는 하나였을까?</h2>
+<p>처음에는 첫 충돌이 일어난 자리만 표시했습니다. 바로 옆 칸에서 일어난 아홉 번은 보이지 않았습니다.</p>
+<p>칸마다 횟수를 적자 플레이어는 두 칸을 모두 피하고 튀김기까지 옮겼습니다. 바뀐 배치로 하루를 시뮬레이션한 결과는 <mark>충돌 0회</mark>였습니다.</p>
+<a href="{{ '/posts/birdbrain-01/' | relative_url }}">테스트 과정 읽기 →</a></div>
+<div class="compare" data-compare>
+  <div class="switches" role="group" aria-label="충돌 표시 방식" hidden><button>변경 전</button><button>변경 후</button></div>
+  <figure data-result id="before"><img src="{{ '/assets/birdbrain/one-x.png' | relative_url }}" alt="충돌한 한 칸에 X 표시가 있는 주방"><figcaption>변경 전 · 첫 충돌만 표시</figcaption></figure>
+  <figure data-result id="after"><img src="{{ '/assets/birdbrain/two-x.png' | relative_url }}" alt="충돌한 두 칸에 각각 9와 3이 표시된 주방"><figcaption>변경 후 · 왼쪽 9회, 오른쪽 3회</figcaption></figure>
+</div>
+</section>
+<h2>같은 문제에서 출발한 두 가지 질문</h2>
+<div class="boxes">
+<section class="card"><span class="eyebrow">02　/　개발판</span><h3>고칠 곳을 찾았다면 왜 더 기다려야 할까?</h3><p>첫 사고를 보고도 2배속으로 27.2초가 남았습니다. ‘바로 정산’으로 나머지 시간을 계산하고, 끝까지 지켜봤을 때와 매출과 충돌 횟수가 같은지 확인했습니다.</p><a href="{{ '/posts/birdbrain-08/' | relative_url }}">8편 읽기 →</a></section>
+<section class="card"><span class="eyebrow">03　/　기획 시안</span><h3>건너뛴 시간에 무슨 일이 있었을까?</h3><p>같은 두 닭이 같은 자리에서 부딪힌 여섯 번 중 네 번은 다른 닭이 이미 있었고, 두 번은 동시에 들어갔습니다. 두 원인을 구분하는 다시보기 화면을 그렸습니다.</p><a href="{{ '/posts/birdbrain-09/' | relative_url }}">9편 읽기 →</a></section>
+</div>
+<p class="sub"><a class="link" href="{{ '/games/' | relative_url }}">개발일지 첫 편부터 보기 →</a></p>
+</div>

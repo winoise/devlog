@@ -1,0 +1,27 @@
+<header class="mast"><div class="wrap flex between">
+<a class="logo flex" href="{{ '/' | relative_url }}" aria-label="winoise 홈">
+<svg viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#221c42" d="M9 0h10v1h3v2h2v2h2v5h2v10h-5v2h-3v2H8v-2H5v-2H0V10h2V5h2V3h2V1h3z"/>
+<path fill="var(--accent)" d="M9 1h10v1h3v2h2v2h1v5h-2V7h-2V5h-3V4h-8v1H7v2H5v4H3V6h1V4h2V2h3z"/>
+<path fill="#fff4db" d="M10 5h8v1h3v2h1v3h1v9h-3v2H8v-2H5v-9h1V8h1V6h3z"/>
+<path fill="#55458f" d="M1 11h4v8H1zm22 0h4v8h-4z"/>
+<path fill="var(--accent)" d="M2 12h1v6H2zm23 0h1v6h-1z"/>
+<path fill="#261933" d="M8 10h3v1h1v3h-1v1H8v-1H7v-3h1zm9 0h3v1h1v3h-1v1h-3v-1h-1v-3h1z"/>
+<path fill="white" d="M8 11h3v3H8zm9 0h3v3h-3z"/>
+<path fill="#241831" d="M9 12h1v1H9zm9 0h1v1h-1z"/>
+<path fill="#ffab89" d="M6 15h3v1H6zm13 0h3v1h-3z"/>
+<path fill="#743b35" d="M10 16h8v1h1v2h-1v1h-8v-1H9v-2h1z"/>
+<path fill="#ff9c35" d="M11 15h6v1h2v2H9v-2h2zm0 5h6v1h-6z"/>
+</svg>WINOISE</a>
+<nav class="tabs" aria-label="주 메뉴">
+  <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>홈</a>
+  <a href="{{ '/portfolio/' | relative_url }}"{% if page.url contains '/portfolio/' %} aria-current="page"{% endif %}>포트폴리오</a>
+  <a href="{{ '/posts/' | relative_url }}"{% if page.url contains '/posts/' or page.url contains '/games/' %} aria-current="page"{% endif %}>개발일지</a>
+  <a href="{{ '/reviews/' | relative_url }}"{% if page.url contains '/reviews/' %} aria-current="page"{% endif %}>게임 리뷰</a></nav>
+<div class="toolbar flex"><a class="git flex" aria-label="GitHub 프로필" href="https://github.com/winoise" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56l-.02-2.17c-3.23.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.07 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.55-2.57-.3-5.28-1.3-5.28-5.75 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.2 1.86-.51 3.86-.51 5.76 0 2.2-1.51 3.18-1.2 3.18-1.2.64 1.6.23 2.79.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.71 5.45-5.3 5.74.42.36.79 1.07.79 2.17v3.15c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub ↗</a>
+<div class="themes" hidden><button id="color" aria-expanded="false" aria-controls="choices" aria-label="테마 색상 선택" title="테마 색상 선택"><i></i><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+<section hidden id="choices" aria-label="테마 색상"><b>테마 색상</b>
+<button data-color="#FFD16A" style="--swatch:#FFD16A"><i></i>앰버 옐로<code>#FFD16A</code></button>
+<button data-color="#67E2C1" style="--swatch:#67E2C1"><i></i>민트<code>#67E2C1</code></button>
+<button data-color="#C4BBFF" style="--swatch:#C4BBFF"><i></i>라벤더<code>#C4BBFF</code></button>
+</section></div></div></div></header>

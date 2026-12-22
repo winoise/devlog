@@ -1,28 +1,33 @@
 ---
 layout: default
+title: "게임 개발 블로그"
+permalink: /
+description: "게임 클라이언트 프로그래머 김태준의 포트폴리오, 닭대가리 개발일지와 게임 리뷰입니다."
+cover: "/assets/duck.webp"
 ---
-<section class="intro" aria-labelledby="page-title">
-  <h1 id="page-title">최신 글 <small>{{ site.posts | size }}편</small></h1>
-  <p>{{ site.description | escape }}</p>
+<section class="lead">
+ <div class="intro">
+ <div class="who"><span>김태준</span><b>/</b>게임 클라이언트 프로그래머</div>
+ <h1>캐릭터의 <em>움직임</em>과<br><em>전투</em>를 만듭니다.</h1>
+ <p>UE5와 C++로 UTR의 전투 시스템을 개발했습니다.<br>요즘은 식당 경영 퍼즐 ‘닭대가리’를 만들고 있어요.</p>
+ <div class="start"><a class="primary" href="{{ '/portfolio/utr/' | relative_url }}">UTR 설계 보기 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M1 11h17V9h-2V7h-2V5h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-3v-2h2v-2h2v-2H1z"/></svg></a><a href="{{ '/portfolio/' | relative_url }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M8 2h8v4h5v2h2v12H1V8h2V6h5zM10 4v2h4V4zM3 9v3h7v2h4v-2h7V9h-2v1h-5v1h-4v-1H5V9z"/></svg> 전체 포트폴리오</a></div>
+ </div>
+ <figure class="heroart"><img src="{{ '/assets/duck.webp' | relative_url }}" width="1536" height="1024" alt="헤드폰을 쓴 오리가 노트북 앞에서 멍하니 생각에 잠긴 모습. 책상 위에서 작은 로봇 두 대가 검과 주먹을 맞댑니다."></figure>
+ </section>
+ <div class="feed">
+ <section><div class="bar flex between"><h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M3 2h14v2H5v16h12V4h2v16h-2v2H3v-5H1v-2h2v-4H1V9h2V6H1V4h2zM8 7h7v2H8zm0 5h6v2H8z"/></svg>최근 개발일지</h2><a href="{{ '/posts/' | relative_url }}">전체 {{ site.posts | size }}편　→</a></div>
+ {% for post in site.posts limit:3 %}
+    {% include entry.html %}
+  {% endfor %}</section>
+ <aside>
+ <div class="bar"><h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M4 5h5v2h6V5h5v2h2v4h2v9h-5v-2h-2v-2H7v2H5v2H0v-9h2V7h2zM5 9v2H3v2h2v2h2v-2h2v-2H7V9zm10 3v2h2v-2zm3-3v2h2V9z"/></svg>지금 만드는 게임</h2></div>
+ <div class="gamecard">
+ <a href="{{ '/games/birdbrain/' | relative_url }}" class="diner"><img src="{{ '/assets/diner.webp' | relative_url }}" alt="닭 요리사들이 운영하는 노을 속 햄버거 가게"></a>
+ <div class="cardtext"><h3><a href="{{ '/games/birdbrain/' | relative_url }}">닭대가리</a><small>개발 중</small></h3>
+ <p>주방에 길을 그리면 닭들이 요리를 시작합니다. 서로 부딪히지 않고 햄버거를 몇 개나 팔 수 있을까요?</p>
+ <div class="links"><a href="{{ '/games/birdbrain/' | relative_url }}">게임 소개 →</a><a href="{{ '/posts/birdbrain-01/' | relative_url }}">1편부터 읽기 →</a></div></div>
+ </div>
+ </aside></div>
+ <section class="more"><div class="bar flex between"><h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M8 2h8v4h5v2h2v12H1V8h2V6h5zM10 4v2h4V4zM3 9v3h7v2h4v-2h7V9h-2v1h-5v1h-4v-1H5V9z"/></svg>대표 프로젝트</h2><a href="{{ '/portfolio/' | relative_url }}">전체 보기　→</a></div>
+ {% include projects.html %}
 </section>
-<ol class="latest" role="list">
-  {% for post in site.posts %}
-  <li>
-    <a class="entry{% unless post.cover and post.cover != '' %} text-only{% endunless %}" href="{{ post.url | relative_url }}">
-      <div>
-        <div class="byline">
-          <span>{{ post.series | escape }}{% if post.episode != '' %} #{{ post.episode }}{% endif %}</span>
-          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y. %m. %d' }}</time>
-        </div>
-        <h2>{{ post.title | escape }}</h2>
-        <p>{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 125 | escape }}</p>
-        {% if post.tags.size > 0 %}<ul class="tags" aria-label="주제">{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
-      </div>
-      {% if post.cover and post.cover != '' %}
-      <div class="cover"><img src="{{ post.cover | relative_url }}" alt="" {% unless forloop.first %}loading="lazy"{% endunless %}></div>
-      {% endif %}
-    </a>
-  </li>
-  {% endfor %}
-</ol>
-<a class="all-posts" href="{{ '/games/' | relative_url }}">게임별로 첫 글부터 읽기 <span aria-hidden="true">→</span></a>
