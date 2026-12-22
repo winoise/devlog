@@ -287,9 +287,10 @@ mark{color:var(--accent);background:transparent;font-weight:700}
 .current p{margin:6px 0 0}
 .history{padding-top:35px;margin-top:36px}
 .history-grid{margin-top:25px;grid-template-columns:2fr 1fr;align-items:start;gap:5%}
-.career article{display:grid;grid-template-columns:22% 1fr;gap:16px}
+.career article{display:grid;grid-template-columns:max(22%,8em) 1fr;gap:16px}
 .career article+article,.archive a,.career section+section{margin-top:21px;padding-top:21px;border-top:1px solid var(--line)}
 .career article>p,.case-meta,.archive strong,.result small,dt{color:var(--accent);font-weight:700}
+.career time,.facts time{font:inherit;color:inherit;white-space:nowrap}
 .career small,.career h4 span,.archive span,.archive p{font-size:14px;color:var(--muted)}
 .career p,.archive span,.archive p{margin-top:6px}
 .career h4{margin:12px 0 0;font-size:18px}
