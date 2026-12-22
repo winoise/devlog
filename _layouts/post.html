@@ -13,6 +13,7 @@ layout: default
   <div class="prose">
     {{ content }}
   </div>
+  <div class="story-end" aria-hidden="true">{% include mini-duck.html %}</div>
 </article>
 {% assign series = site.posts | where: 'series', page.series | reverse %}
 <nav class="read-more" aria-label="같은 게임의 다른 글">

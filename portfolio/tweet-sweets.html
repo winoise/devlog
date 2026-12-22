@@ -1,0 +1,73 @@
+---
+layout: project
+project_name: 짹짹 휴게소
+title: "짹짹 휴게소"
+permalink: /portfolio/tweet-sweets/
+description: "새들이 간식을 만들고 옮기는 모바일 타이쿤 게임입니다. 플레이어의 행동을 미션에 반영하고, 서빙 직원이 진열대와 재고 상태를 보고 다음 목적지를 정하도록 구현했습니다."
+cover: "/assets/portfolio/tweet-sweets.webp"
+kicker: "TWEET SWEETS"
+tech: "Unity · C# · 모바일 출시"
+image_width: 1280
+image_height: 720
+image_alt: "새들이 간식을 쌓아 옮기고 진열대를 채우는 해변 휴게소"
+caption: "짹짹 휴게소 · 페이즈4 · Google Play 공개 화면"
+---
+<div class="detail-grid">
+  <nav aria-label="짹짹 휴게소 목차" class="contents">
+    <p>시스템 구현</p>
+    <a href="#scope">담당 범위</a>
+    <a href="#missions">미션과 별점</a>
+    <a href="#serving">서빙 NPC</a>
+    <a href="#operations">결제·광고와 운영</a>
+    <a href="#tools">기획 데이터 도구</a>
+    <a class="nav-top" href="#top">맨 위로</a>
+  </nav>
+  <div class="chapters">
+    <section class="chapter" id="scope" aria-labelledby="heading-scope">
+      <p class="topic">담당 범위</p>
+      <h2 id="heading-scope">플레이 진행부터 모바일 출시까지</h2>
+      <div class="facts"><dl>
+        <dt>참여</dt><dd>2025년 3월~10월 · 페이즈4 · 클라이언트 프로그래머</dd>
+        <dt>게임 시스템</dt><dd>스테이지와 일일·주간 미션, 별점 진행, 서빙 NPC의 재고 수급과 진열대 선택</dd>
+        <dt>출시와 운영</dt><dd>결제·광고 연동, 이벤트 설정, 기획 데이터 편집 도구, 모바일 빌드와 배포</dd>
+      </dl></div>
+    </section>
+    <section class="chapter" id="missions" aria-labelledby="heading-missions">
+      <p class="topic">미션과 별점</p>
+      <h2 id="heading-missions">한 번의 판매를 여러 미션에 반영하는 구조</h2>
+      <p>상품 판매, 진열, 직원 고용 등 약 30종의 행동을 하나의 집계 함수로 연결했습니다. 게임 쪽에서는 어떤 행동이 일어났는지만 알리고, 미션 관리자가 진행도를 바꿀 대상을 찾습니다.</p>
+      <dl class="sequence">
+        <dt>행동 전달</dt><dd>상품이 팔리면 판매 시스템이 행동의 종류와 값, 증가량을 <code>CountMission</code>에 전달합니다.</dd>
+        <dt>조건 확인</dt><dd>미션 관리자가 스테이지·일일·주간 목록에서 해당 행동을 기다리는 미션을 찾습니다. 이번 행동의 수치가 필요한지, 누적 수치가 필요한지도 구분합니다.</dd>
+        <dt>진행도 갱신</dt><dd>하위 미션을 완료하면 상위 목표와 별점에 반영합니다. 별점이 5점에 도달하면 스테이지를 완료합니다.</dd>
+      </dl>
+      <p>앱으로 돌아올 때 날짜와 주차가 바뀌었는지 확인해 해당하는 미션 목록만 초기화하고 다시 등록합니다.</p>
+      <a class="chapter-link" href="{{ '/portfolio/tweet-sweets/cases/' | relative_url }}#missions">문제 해결 · 미션이 늘 때마다 판매 코드를 고쳐야 할까? <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="chapter" id="serving" aria-labelledby="heading-serving">
+      <p class="topic">서빙 NPC</p>
+      <h2 id="heading-serving">진열대와 재고를 보고 다음 목적지를 고릅니다</h2>
+      <p>직원은 <strong>가장 많이 비어 있는 진열대</strong>를 먼저 고릅니다. 그 진열대에 필요한 음식을 가져올 곳이 여러 군데라면 재고가 가장 많은 곳에서 수급합니다.</p>
+<div class="lab" id="serve-demo" data-demo="serve" hidden></div>
+
+      <p>직원이 맡은 대상에는 점유 표시를 남깁니다. 다른 직원은 이 표시를 확인해 이미 누군가가 맡은 곳을 피합니다.</p>
+      <a class="chapter-link" href="{{ '/portfolio/tweet-sweets/cases/' | relative_url }}#serving">문제 해결 · 직원 두 명이 같은 빈 진열대를 고르면? <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="chapter" id="operations" aria-labelledby="heading-operations">
+      <p class="topic">결제·광고와 운영</p>
+      <h2 id="heading-operations">모바일 스토어와 라이브 이벤트 연동</h2>
+      <dl class="sequence">
+        <dt>인앱 결제</dt><dd>Unity IAP로 Google Play와 App Store의 상품을 구성하고 구매 흐름과 아이템 지급을 연결했습니다.</dd>
+        <dt>광고</dt><dd>공용 광고 SDK를 바탕으로 전면 광고의 노출 조건과 보상형 광고의 보상 지급을 연결했습니다. 튜토리얼 진행도, 팝업 상태, 광고 제거 상품 보유 여부를 확인합니다.</dd>
+        <dt>운영 설정</dt><dd>Firebase Remote Config에서 국가별 광고 대기 시간과 이벤트 시작 시각을 읽고, 설정이 없을 때는 기본값을 사용합니다.</dd>
+      </dl>
+    </section>
+    <section class="chapter" id="tools" aria-labelledby="heading-tools">
+      <p class="topic">기획 데이터 도구</p>
+      <h2 id="heading-tools">기획자가 편집한 표를 게임 데이터로 변환합니다</h2>
+      <p>상품, 의상, 미션 등 60여 종의 데이터 테이블을 Unity의 ScriptableObject와 CSV 사이에서 양방향으로 변환하는 도구를 만들었습니다. 기획자가 편집한 CSV를 읽을 때는 리플렉션으로 열과 필드를 연결했습니다.</p>
+      <p>스테이지별 시설과 NPC 배치를 테이블에서 읽어 프리팹을 생성하고, 충돌 영역 생성과 이동 경로 갱신 작업도 에디터에서 실행할 수 있게 했습니다.</p>
+    </section>
+    <div class="next"><span>짹짹 휴게소 · 다음 페이지</span><a href="{{ '/portfolio/tweet-sweets/cases/' | relative_url }}">문제 해결 사례 2개 보기 →</a></div>
+  </div>
+</div>

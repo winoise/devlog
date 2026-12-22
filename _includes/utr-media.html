@@ -1,6 +1,6 @@
 {% assign media = site.data.utr %}
 <section class="chapter" id="video" aria-labelledby="video-title">
-  <p class="topic">UTR · 영상</p>
+  <p class="topic">Under The Rooftop · 영상</p>
   <h2 id="video-title">{{ media.title | escape }}</h2>
   <p>{{ media.caption | escape }}</p>
   <video controls playsinline preload="metadata" aria-labelledby="video-title" poster="{{ media.poster | relative_url }}" src="{{ media.video | relative_url }}"></video>

@@ -1,0 +1,73 @@
+---
+layout: project
+project_name: 엎드리기
+title: "엎드리기"
+permalink: /portfolio/prone/
+description: "엎드린 채 뒤를 조준하면 캐릭터가 몸을 뒤집어 등을 바닥에 댑니다. 어느 방향을 조준하든 자세가 이어지고, 경사면에서는 손과 무릎까지 지형을 따라가도록 구현했습니다."
+cover: "/assets/portfolio/prone.webp"
+kicker: "PRONE SYSTEM"
+image_width: 1823
+image_height: 841
+image_alt: "위에서 본 마네킹의 정면, 옆면, 등 방향 자세 전환"
+caption: "엎드린 자세에서 등을 대고 누운 자세까지의 회전 과정"
+---
+<div class="detail-grid">
+  <nav aria-label="엎드리기 목차" class="contents">
+    <p>시스템 구현</p>
+    <a href="#scope">담당 범위</a>
+    <a href="#states">상태 구성</a>
+    <a href="#rotation">360도 자세 전환</a>
+    <a href="#ik">지형 적응 전신 IK</a>
+    <a href="#dive">다이빙과 착지</a>
+    <a class="nav-top" href="#top">맨 위로</a>
+  </nav>
+  <div class="chapters">
+    <section class="chapter" id="scope" aria-labelledby="heading-scope">
+      <p class="topic">담당 범위</p>
+      <h2 id="heading-scope">엎드리기 애니메이션부터 움직임 제어까지</h2>
+      <div class="facts"><dl>
+        <dt>기간</dt><dd>2021년 9월 · 약 1개월 · 개인 프로젝트</dd>
+        <dt>애니메이션</dt><dd>언리얼 엔진 마네킹의 스켈레톤과 리깅을 사용해 Blender에서 엎드리기 동작을 직접 키프레임으로 만들었습니다.</dd>
+        <dt>프로그래밍</dt><dd>C++과 애니메이션 블루프린트로 360도 자세 전환, 지형에 맞춘 전신 역운동학(IK), 공중 회피와 착지 전환을 구현했습니다.</dd>
+      </dl></div>
+    </section>
+    <section class="chapter" id="states" aria-labelledby="heading-states">
+      <p class="topic">상태 구성</p>
+      <h2 id="heading-states">하체와 상체, 손의 동작을 조합합니다</h2>
+      <p>엎드린 채 조준할 때 하체는 엎드리기를 유지하고 상체는 조준 방향을 따라야 합니다. 이를 위해 <strong>하체·상체·손</strong>의 상태를 독립적으로 관리했습니다.</p>
+      <p>각 상태는 시작, 갱신, 종료 시점에 필요한 처리를 수행합니다. 엎드리기에 진입하거나 빠져나올 때 카메라 거리와 시점 제한, 이동 잠금을 바꾸고, 상체는 시선의 높이에 맞춰 별도로 조절합니다.</p>
+    </section>
+    <section class="chapter" id="rotation" aria-labelledby="heading-rotation">
+      <p class="topic">360도 자세 전환</p>
+      <h2 id="heading-rotation">조준 방향에 따라 몸을 뒤집는 회전 구조</h2>
+      <p>엎드리기 시작 시점의 몸 방향을 기록합니다. 플레이어가 시점을 돌리면 캐릭터의 기준 방향은 조준을 따라가고, 애니메이션에서는 몸 전체를 제어하는 루트 본을 반대로 돌려 제자리에서 자세를 바꾸게 합니다.</p>
+      <dl class="sequence">
+        <dt>정지 중</dt><dd>기준 방향을 유지하면서 시선이 뒤로 향할수록 엎드린 자세에서 옆으로 눕고, 등을 바닥에 대는 자세로 전환합니다.</dd>
+        <dt>이동 중</dt><dd>움직인 방향으로 기준을 갱신해 이동을 멈춘 뒤에도 새 방향에서 회전이 이어지게 합니다.</dd>
+        <dt>일어서기</dt><dd>등과 배 중 어느 쪽이 바닥을 향하는지 확인하고 현재 자세에 맞춰 일어서기 동작을 처리합니다.</dd>
+      </dl>
+      <a class="chapter-link" href="{{ '/portfolio/prone/cases/' | relative_url }}#rotation">문제 해결 · 조준할 때 몸 전체가 바닥에서 미끄러진다면? <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="chapter" id="ik" aria-labelledby="heading-ik">
+      <p class="topic">지형 적응 전신 IK</p>
+      <h2 id="heading-ik">골반부터 손발까지 지형의 기울기를 읽습니다</h2>
+      <p>엎드리면 몸통과 팔다리가 서로 다른 높이의 지면에 닿습니다. 몸의 각 지점에서 작은 구를 움직여 바닥을 검사하는 <strong>스피어 트레이스</strong>를 사용했습니다. 충돌한 표면의 수직 방향인 법선으로 기울기를 구합니다.</p>
+<div class="lab" id="slope-demo" data-demo="slope" hidden></div>
+
+      <dl class="sequence">
+        <dt>골반과 척추</dt><dd>아래로 지면을 검사해 몸통 전체의 기울기를 정합니다.</dd>
+        <dt>무릎</dt><dd>몸통에서 구한 지면 방향을 기준으로 양 무릎 아래의 기울기를 각각 확인합니다.</dd>
+        <dt>손과 발</dt><dd>발은 무릎의 방향을 이어받아 맞추고, 손은 팔꿈치를 따로 계산하지 않고 지면에 맞춥니다.</dd>
+      </dl>
+      <a class="chapter-link" href="{{ '/portfolio/prone/cases/' | relative_url }}#ik">문제 해결 · 굴곡진 바닥에서 무릎과 발을 어떻게 맞출까? <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="chapter" id="dive" aria-labelledby="heading-dive">
+      <p class="topic">다이빙과 착지</p>
+      <h2 id="heading-dive">공중 회피에서 엎드리기까지 연결합니다</h2>
+      <p>회피 입력을 받으면 이동 방향과 위쪽으로 캐릭터를 띄우고 카메라 거리를 조정합니다. 공중에서는 게임 시간의 흐름을 늦춰 조준하고 사격할 수 있게 했습니다.</p>
+      <p>시간 배율은 서서히 원래 속도로 돌립니다. 캐릭터가 착지해 낙하 상태가 끝나는 순간 엎드리기로 전환해, 별도 입력 없이 바닥에서 조준을 이어 갈 수 있습니다.</p>
+      <p class="note">이 프로젝트에서 사용한 회전 보정은 이후 <a class="inlink" href="{{ '/portfolio/animation/' | relative_url }}#choice">캐릭터 애니메이션 프로젝트의 조준과 발 고정</a>을 설계할 때 출발점이 됐습니다.</p>
+    </section>
+    <div class="next"><span>엎드리기 · 다음 페이지</span><a href="{{ '/portfolio/prone/cases/' | relative_url }}">문제 해결 사례 2개 보기 →</a></div>
+  </div>
+</div>

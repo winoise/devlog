@@ -5,4 +5,4 @@
     <button type="button" id="view-prev">← 이전</button><span aria-live="polite" id="view-count"></span><button type="button" id="view-next">다음 →</button>
   </div>
 </dialog>
-<script defer src="{{ '/assets/viewer.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/viewer.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

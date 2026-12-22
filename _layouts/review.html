@@ -8,5 +8,6 @@ layout: default
     <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y. %m. %d' }}</time>
   </header>
   <div class="prose">{{ content }}</div>
+  <div class="story-end" aria-hidden="true">{% include mini-duck.html %}</div>
 </article>
 {% include viewer.html %}

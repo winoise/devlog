@@ -1,17 +1,18 @@
 ---
 layout: project
+project_name: 두비움
 title: "두비움"
 permalink: /portfolio/dubium/
 description: "신규 캐릭터 한 명의 지뢰 스킬을 담당했습니다. 플레이어가 설치 장소를 확인하는 순간부터 상대가 지뢰를 밟고 효과가 끝날 때까지의 흐름을 구현했습니다."
 cover: "/assets/portfolio/dubium.webp"
+kicker: "DUBIUM"
+tech: "Steam 출시 · UE4 · C++ · GAS"
+image_width: 834
+image_height: 476
+image_alt: "두비움 게임 타이틀 이미지"
+caption: "두비움 · 무모스튜디오"
 ---
-<section class="case-intro"><div class="case-header"><div><p class="kicker">DUBIUM</p>
-<h1>두비움</h1>
-<p class="case-meta">Steam 출시 · UE4 · C++ · GAS</p>
-<p class="description">신규 캐릭터 한 명의 지뢰 스킬을 담당했습니다. 플레이어가 설치 장소를 확인하는 순간부터 상대가 지뢰를 밟고 효과가 끝날 때까지의 흐름을 구현했습니다.</p>
-<div class="actions"><a class="btn primary" href="https://youtu.be/E2mp8C8yHwk" rel="noopener noreferrer" target="_blank">공식 출시 트레일러 ↗</a></div></div>
-<figure class="mast-art"><img alt="두비움 게임 타이틀 이미지" fetchpriority="high" height="476" src="{{ '/assets/portfolio/dubium.webp' | relative_url }}" width="834"/><figcaption>두비움 · 무모스튜디오</figcaption></figure></div></section>
-<div class="detail-grid"><nav aria-label="이 프로젝트의 목차" class="contents"><p>이 페이지에서</p>
+<div class="detail-grid"><nav aria-label="이 프로젝트의 목차" class="contents"><p>시스템 구현</p>
 <a href="#scope">담당 범위</a>
 <a href="#mine">지뢰 스킬</a>
 <a href="#support">출시작 유지보수</a>
@@ -19,24 +20,26 @@ cover: "/assets/portfolio/dubium.webp"
 <div class="chapters"><section aria-labelledby="heading-scope" class="chapter" id="scope">
 <p class="topic">담당 범위</p>
 <h2 id="heading-scope">신규 캐릭터 1종의 스킬 구현</h2>
-<p>멀티플레이 게임에서 설치한 사람과 지뢰를 밟은 사람이 확인해야 하는 정보가 달랐습니다. 설치자는 지뢰의 위치와 남은 수를 알아야 하고, 상대는 발동 순간부터 스턴과 시야 차단을 경험합니다.</p>
+<p>신규 캐릭터의 지뢰 스킬을 Gameplay Ability System(GAS)으로 구현했습니다. 플레이어가 지뢰를 설치하면 지면에서 대기하다가 적이 밟는 순간 튀어 오르고, 상대에게 스턴과 지속 피해를 줍니다.</p>
 <div class="facts"><dl><dt>근무</dt><dd>무모스튜디오 · 2022.03 – 2023.08</dd><dt>신규 캐릭터</dt><dd>지뢰 스킬의 발동, 설치, 트리거, 효과와 UI 피드백</dd><dt>기존 캐릭터</dt><dd>5종의 로직 정리와 버그 수정</dd></dl></div>
 </section>
 <section aria-labelledby="heading-mine" class="chapter" id="mine">
 <p class="topic">지뢰 스킬</p>
-<h2 id="heading-mine">지뢰가 터질 때 누구에게 무엇을 보여 줄까?</h2>
-<p>설치 위치를 표시하는 UI, 상태와 피해를 바꾸는 처리, 화면에 나타나는 연출을 각각 나눠 구현했습니다.</p>
+<h2 id="heading-mine">지뢰 설치부터 피격까지 GAS가 맡는 세 가지 역할</h2>
+<p>플레이어가 스킬을 쓰는 시점과 적이 지뢰를 밟는 시점은 다릅니다. 설치는 스킬을 사용할 때 처리하고, 스턴과 지속 피해는 적이 지뢰를 밟았을 때 적용했습니다.</p>
+<div class="lab" id="mine-demo" data-demo="mine" hidden></div>
+
 <dl class="sequence">
 <dt>설치와 표시</dt><dd><b>Gameplay Ability</b><p>능력이 발동하면 지뢰를 설치하고 위치에 아이콘을 표시합니다. 설치자는 UI에서 남은 지뢰 수와 재사용 대기 시간을 확인할 수 있습니다.</p></dd>
-<dt>발동과 피해</dt><dd><b>Gameplay Effect</b><p>적이 밟으면 지뢰가 튀어 오릅니다. 대상은 스턴에 걸리고 일정 시간 동안 피해를 받습니다.</p></dd>
-<dt>상대가 보는 화면</dt><dd><b>Gameplay Cue</b><p>지뢰가 튀어 오르는 장면과 시야 차단을 연출했습니다. 피해를 입은 플레이어의 화면이 가려지면서 주변 상황을 파악하기 어려워집니다.</p></dd>
+<dt>상태와 피해</dt><dd><b>Gameplay Effect</b><p>지뢰를 밟은 대상에게 스턴을 걸고 일정 시간 동안 소량의 피해를 반복해서 적용합니다.</p></dd>
+<dt>화면 연출</dt><dd><b>Gameplay Cue</b><p>지뢰가 튀어 오르는 동작과 지뢰를 밟은 플레이어의 시야가 가려지는 효과를 연출했습니다.</p></dd>
 </dl>
-<p class="note">게임 화면은 <a class="inlink" href="https://youtu.be/E2mp8C8yHwk" rel="noopener noreferrer" target="_blank">두비움 얼리 액세스 출시 트레일러</a>에서 볼 수 있습니다.</p>
+<a class="chapter-link" href="{{ '/portfolio/dubium/cases/' | relative_url }}#mine">문제 해결 · 설치자와 지뢰를 밟은 상대에게 각각 무엇을 보여 줄까? <span aria-hidden="true">→</span></a>
 </section>
 <section aria-labelledby="heading-support" class="chapter" id="support">
 <p class="topic">출시작 유지보수</p>
-<h2 id="heading-support">애니메이션과 UI가 어긋나던 상황 수정</h2>
-<p>애니메이션이 잘못된 위치에서 실행되는 경우와 특정 상황에서 UI가 표시되지 않는 문제를 수정했습니다. 기존 캐릭터 5종은 로직 정리와 오류 수정이 담당 범위였습니다.</p>
-<p>두비움에서는 한 스킬 안에서 발동·효과·연출을 나눴습니다. 이후 <a class="inlink" href="{{ '/portfolio/utr/' | relative_url }}#weapons">UTR의 무기 교체</a>에서는 캐릭터가 어떤 능력을 언제 얻고 잃는지까지 설계 범위를 넓혔습니다.</p>
+<h2 id="heading-support">기존 캐릭터 5종의 로직과 화면 표시 개선</h2>
+<p>기존 캐릭터 5종의 로직을 정리하고, 애니메이션이 잘못된 위치에서 실행되거나 특정 상황에서 UI가 표시되지 않는 문제를 수정했습니다.</p>
+<p>두비움에서는 한 스킬 안에서 발동·효과·연출을 나눴습니다. 이후 <a class="inlink" href="{{ '/portfolio/utr/' | relative_url }}#weapons">Under The Rooftop의 무기 교체</a>에서는 캐릭터가 어떤 능력을 언제 얻고 잃는지까지 설계 범위를 넓혔습니다.</p>
 </section>
-<div class="next"><span>다음 프로젝트</span><a href="{{ '/portfolio/animation/' | relative_url }}">캐릭터 애니메이션 · 회전과 발 고정</a></div></div></div>
+<div class="next"><span>두비움 · 다음 페이지</span><a href="{{ '/portfolio/dubium/cases/' | relative_url }}">지뢰 스킬의 문제 해결 사례 보기 →</a></div></div></div>

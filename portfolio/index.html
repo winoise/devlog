@@ -3,25 +3,20 @@ layout: default
 title: "포트폴리오"
 permalink: /portfolio/
 description: "게임 클라이언트 프로그래머 김태준의 캐릭터 전투와 애니메이션 설계, 출시작과 개인 프로젝트입니다."
-cover: "/assets/portfolio/hero.webp"
+cover: "/assets/portfolio/under-the-rooftop.png"
 ---
 <div class="work">
   <span class="eyebrow">김태준　/　게임 클라이언트 프로그래머</span>
   <h1>포트폴리오</h1>
-  <p class="sub">UE5와 C++로 캐릭터의 움직임과 전투를 만듭니다. 프로젝트별로 제가 맡은 일과 설계 과정을 정리했습니다.</p>
-  {% include projects.html %}
-  <a class="current" href="{{ '/games/birdbrain/' | relative_url }}">
-    <img src="{{ '/assets/diner.webp' | relative_url }}" alt="" loading="lazy">
-    <div><span class="eyebrow">개발 중　/　개발일지 {{ site.posts | where: 'series', '닭대가리' | size }}편</span>
-    <h2>닭대가리 →</h2><p>주방 동선을 그리는 경영 퍼즐에서 충돌 원인을 보여 주는 방법을 실험합니다.</p></div>
-  </a>
+  <p class="sub">언리얼 엔진으로 캐릭터의 움직임과 전투를, Unity로 모바일 게임의 미션과 NPC 행동을 구현했습니다. 프로젝트마다 제가 맡은 일과 문제를 해결한 과정을 소개합니다.</p>
+  {% include projects.html all=true %}
 </div>
 <section aria-labelledby="history-title" class="history" id="history">
 <div class="section-title"><h2 id="history-title">경력과 작업</h2></div>
 <div class="history-grid">
 <div class="career">
 <article><p>약 5개월</p>
-<div><h3><a href="{{ '/portfolio/utr/' | relative_url }}">UTR</a></h3><small>핵심 프로그래머 2명 · 별도 프로그래밍팀과 협업</small><p>프로젝트를 새로 시작하면서 캐릭터의 GAS 구조와 전투 시스템을 설계했습니다. 초기 몬스터 AI를 만들고 이후 보스 행동을 확장했습니다.</p></div></article>
+<div><h3><a href="{{ '/portfolio/utr/' | relative_url }}">플레어비스 · Under The Rooftop</a></h3><small>개발 중 · 핵심 프로그래머 2명 · 별도 프로그래밍팀과 협업</small><p>프로젝트를 새로 시작하면서 캐릭터의 GAS 구조와 전투 시스템을 설계했습니다. 초기 몬스터 AI를 만들고 이후 보스 행동을 확장했습니다.</p></div></article>
 <article><p>2026.03 · 약 2주</p>
 <div><h3><a href="{{ '/portfolio/animation/' | relative_url }}#scope">보이저 · 프로젝트 II</a></h3><small>클라이언트 프로그래머 · 캐릭터 애니메이션 설계</small><p>약 20명 규모를 목표로 한 데디케이티드 서버 기반 3인칭 익스트랙션 슈터의 이동과 회전을 설계했습니다.</p></div></article>
 <article aria-labelledby="phase4-title" id="phase4">
@@ -29,10 +24,10 @@ cover: "/assets/portfolio/hero.webp"
 <div>
 <h3 id="phase4-title">페이즈4</h3>
 <section aria-labelledby="rest-stop-title">
-<h4 id="rest-stop-title">짹짹 휴게소 <span>3월~10월</span></h4>
-<small>모바일 출시 · Unity · C#</small>
+<h4 id="rest-stop-title"><a href="{{ '/portfolio/tweet-sweets/' | relative_url }}">짹짹 휴게소</a> <span>3월~10월</span></h4>
+<small>Google Play · App Store 출시 · Unity · C#</small>
 <p>스테이지와 일일·주간 미션의 행동 집계를 통합하고, 빈 진열대와 재고에 맞춰 서빙 NPC의 동선을 나눴습니다. 결제·광고 연동과 빌드·배포도 맡았습니다.</p>
-<a class="inlink" href="https://www.youtube.com/watch?v=7N7pULWLA-Q" rel="noopener noreferrer" target="_blank">짹짹 휴게소 영상 보기 ↗</a>
+<a class="inlink" href="{{ '/portfolio/tweet-sweets/cases/' | relative_url }}#serving">서빙 NPC의 동선 개선 사례 →</a>
 </section>
 <section aria-labelledby="arcana-title" id="arcana">
 <h4 id="arcana-title">프로젝트 아르카나 <span>10월 말~12월</span></h4>
@@ -52,10 +47,10 @@ cover: "/assets/portfolio/hero.webp"
 </div>
 <aside class="archive"><h3>개인·학부 프로젝트</h3>
 <a href="{{ '/portfolio/animation/' | relative_url }}#scope"><strong>캐릭터 애니메이션 · 개인 구현</strong><span>2026년 4월 중순부터 7월 말까지</span><span>프로젝트 II의 설계를 바탕으로 제자리 회전, 발 고정과 파쿠르 구현</span></a>
-<a href="https://www.youtube.com/watch?v=wfEtd-J14to" rel="noopener noreferrer" target="_blank"><strong>엎드리기 ↗</strong><span>360도 자세 전환과 지형 적응 IK</span></a>
+<a href="{{ '/portfolio/prone/' | relative_url }}"><strong>엎드리기 →</strong><span>360도 자세 전환과 지형 적응 IK</span></a>
 <a href="https://www.youtube.com/watch?v=EwBaZl30Kxo" rel="noopener noreferrer" target="_blank"><strong>2대2 멀티플레이 FPS ↗</strong><span>조준 동기화와 Steam 세션</span></a>
 <a href="https://www.youtube.com/watch?v=y4kCMlG1mzc" rel="noopener noreferrer" target="_blank"><strong>방패 FPS ↗</strong><span>방패 기동과 비헤이비어 트리</span></a>
-<p>엎드리기, 2대2 멀티플레이 FPS, 방패 FPS는 YouTube에서 영상으로 볼 수 있습니다.</p>
+<p>2대2 멀티플레이 FPS와 방패 FPS는 YouTube에서 영상으로 볼 수 있습니다.</p>
 </aside>
 </div>
 </section>

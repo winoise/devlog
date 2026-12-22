@@ -1,0 +1,16 @@
+<div class="project-actions">
+  <nav aria-label="{{ page.project_name | escape }} 포트폴리오" class="project-views">
+    <a href="{{ systems_url | relative_url }}"{% if page.url == systems_url %} aria-current="page"{% endif %}>시스템 구현</a>
+    <a href="{{ cases_url | relative_url }}"{% if page.url == cases_url %} aria-current="page"{% endif %}>문제 해결 사례</a>
+  </nav>
+  <div class="project-resources">
+    {% for resource in project.resources %}
+      {% assign first_character = resource.href | slice: 0 %}
+      {% if first_character == '#' %}
+        <a href="{{ systems_url | relative_url }}{{ resource.href | escape }}">{{ resource.label | escape }} <span aria-hidden="true">↓</span></a>
+      {% else %}
+        <a href="{{ resource.href | relative_url | escape }}" target="_blank" rel="noopener noreferrer">{{ resource.label | escape }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

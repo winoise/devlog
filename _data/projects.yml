@@ -1,0 +1,68 @@
+- title: Under The Rooftop
+  url: /portfolio/utr/
+  cover: /assets/portfolio/under-the-rooftop.png
+  cover_alt: Under The Rooftop의 생존자와 괴물들이 도시 옥상에서 대치하는 모습
+  banner: true
+  affiliation: 플레어비스
+  status: 개발 중
+  stack: UE5 · C++ · GAS
+  resources:
+    - { label: Steam 상점, href: "https://store.steampowered.com/app/4006130/Under_The_Rooftop/" }
+    - { label: 해설 영상, href: "#video" }
+    - { label: 입력 비교, href: "#abilities" }
+  summary: 플레이어의 공격부터 몬스터 피격까지
+
+- title: 두비움
+  url: /portfolio/dubium/
+  cover: /assets/portfolio/dubium.webp
+  affiliation: 무모스튜디오
+  stores: [Steam]
+  stack: UE4 · C++ · GAS
+  resources:
+    - { label: 전체 게임 트레일러, href: "https://youtu.be/YnTz-ywdOy4" }
+    - { label: 지뢰 스킬 캐릭터 소개, href: "https://youtu.be/E2mp8C8yHwk" }
+  summary: 멀티플레이 지뢰 스킬과 캐릭터 유지보수
+
+- title: 캐릭터 애니메이션
+  url: /portfolio/animation/
+  cover: /assets/portfolio/parkour.webp
+  affiliation: 보이저에서 설계
+  status: 개인 구현
+  stack: UE5 · C++ · ALS-R
+  resources:
+    - { label: ALS-R 선택 이유, href: "#choice" }
+  summary: 조준 회전 보정과 발 고정, 파쿠르 구현
+
+- title: 짹짹 휴게소
+  url: /portfolio/tweet-sweets/
+  cover: /assets/portfolio/tweet-sweets.webp
+  affiliation: 페이즈4
+  stores: [Google Play, App Store]
+  stack: Unity · C#
+  summary: 미션 집계와 서빙 NPC 동선, 모바일 운영
+  resources:
+    - { label: 플레이 영상, href: "https://www.youtube.com/watch?v=7N7pULWLA-Q" }
+    - { label: Google Play, href: "https://play.google.com/store/apps/details?id=com.phase4.tweet.gl" }
+    - { label: App Store, href: "https://apps.apple.com/kr/app/id6751796014" }
+
+- title: 엎드리기
+  url: /portfolio/prone/
+  cover: /assets/portfolio/prone.webp
+  contain: true
+  personal: true
+  status: 소스 공개
+  stack: UE4 · C++ · Blender
+  resources:
+    - { label: 전신 IK 영상, href: "https://youtu.be/VtjQMNUyafE" }
+    - { label: 다이빙 영상, href: "https://www.youtube.com/watch?v=wfEtd-J14to" }
+    - { label: GitHub, href: "https://github.com/ONrime/ProneSystem" }
+  summary: 360도 자세 전환과 지형에 맞춘 전신 IK
+
+- title: 닭대가리
+  url: /games/birdbrain/
+  cover: /assets/diner.webp
+  personal: true
+  status: 개발 중
+  stack: Unity · C#
+  summary: 닭들의 주방 동선을 그리는 식당 경영 퍼즐
+  series: 닭대가리

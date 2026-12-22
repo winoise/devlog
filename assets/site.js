@@ -8,7 +8,7 @@ function recolor(color){
  const buttons=[...choices.querySelectorAll('button')]
  const current=buttons.find(b=>b.dataset.color===color)||buttons.find(b=>b.dataset.color==='#67E2C1')
  document.documentElement.style.setProperty('--accent',current.dataset.color)
- picker.title='테마 색상 선택 · '+current.dataset.color
+ picker.title='화면 설정 · '+current.dataset.color
  picker.setAttribute('aria-label',picker.title)
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===current)))
 }
@@ -28,8 +28,6 @@ choices.addEventListener('click',e=>{
 document.addEventListener('click',e=>{if(!e.target.closest('.themes'))palette(false)})
 document.addEventListener('focusin',e=>{if(!e.target.closest('.themes'))palette(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!choices.hidden){palette(false);picker.focus()}})
-
-
 
 // Both alternatives remain legible if scripting is disabled.
 for (const group of document.querySelectorAll('[data-compare]')) {

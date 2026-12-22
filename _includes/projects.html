@@ -1,14 +1,36 @@
+{% assign projects = site.data.projects %}
+{% unless include.all %}{% assign projects = projects | slice: 0, 3 %}{% endunless %}
 <div class="tiles">
-  <a class="tile" href="{{ '/portfolio/utr/' | relative_url }}">
-    <div class="shotbox model"><img alt="UTR 전투 설명용 모형" loading="lazy" src="{{ '/assets/portfolio/hero.webp' | relative_url }}"></div>
-    <div class="tilecopy"><span>UE5 · C++ · GAS</span><h3>UTR <i aria-hidden="true">↗</i></h3><p>플레이어의 공격부터 몬스터 피격까지</p></div>
+  {% for project in projects %}
+  <a class="tile" data-project="{{ project.title | escape }}" href="{{ project.url | relative_url }}">
+    <div class="shotbox{% if project.banner %} banner{% elsif project.contain %} model{% endif %}">
+      <img alt="{{ project.cover_alt | escape }}" loading="lazy" src="{{ project.cover | relative_url }}">
+    </div>
+    <div class="tilecopy">
+      <div class="project-info">
+        <span class="affiliation">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            {% if project.personal %}
+            <circle cx="10" cy="6" r="3.5"/><path d="M3.5 17a6.5 5 0 0 1 13 0Z"/>
+            {% else %}
+            <path d="M2 17.5h16M4 17V2.5h9V17m0-10h3.5v10M7 6h.5m2.5 0h.5M7 9h.5m2.5 0h.5M7 12h.5m2.5 0h.5M8.5 17v-2"/>
+            {% endif %}
+          </svg>
+          {% if project.personal %}개인 프로젝트{% else %}{{ project.affiliation | escape }}{% endif %}
+        </span>
+        {% if project.stores %}
+        <span class="release published">{{ project.stores | join: ' · ' | escape }} 출시</span>
+        {% else %}
+        <span class="release">{{ project.status | escape }}</span>
+        {% endif %}
+      </div>
+      <h3>{{ project.title | escape }} <i aria-hidden="true">↗</i></h3>
+      <p>{{ project.summary | escape }}</p>
+      <div class="project-tech">
+        <span>{{ project.stack | escape }}</span>
+        {% if project.series %}<span>개발일지 {{ site.posts | where: 'series', project.series | size }}편</span>{% endif %}
+      </div>
+    </div>
   </a>
-  <a class="tile" href="{{ '/portfolio/dubium/' | relative_url }}">
-    <div class="shotbox"><img alt="" loading="lazy" src="{{ '/assets/portfolio/dubium.webp' | relative_url }}"></div>
-    <div class="tilecopy"><span>UE4 · C++ · GAS</span><h3>두비움 <i aria-hidden="true">↗</i></h3><p>멀티플레이 지뢰 스킬과 캐릭터 유지보수</p></div>
-  </a>
-  <a class="tile" href="{{ '/portfolio/animation/' | relative_url }}">
-    <div class="shotbox"><img alt="" loading="lazy" src="{{ '/assets/portfolio/parkour.webp' | relative_url }}"></div>
-    <div class="tilecopy"><span>UE5 · C++ · ALS-R</span><h3>캐릭터 애니메이션 <i aria-hidden="true">↗</i></h3><p>회전 보정과 파쿠르 구현</p></div>
-  </a>
+  {% endfor %}
 </div>

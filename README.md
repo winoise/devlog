@@ -2,9 +2,9 @@
 
 [블로그](https://winoise.github.io/devlog/)와 [포트폴리오](https://winoise.github.io/devlog/portfolio/)를 GitHub Pages와 Jekyll로 운영합니다. `main`에 올리면 자동 배포됩니다. 다른 작업 폴더에서 글을 추가하기 전에는 먼저 `git pull --ff-only origin main`으로 동기화합니다.
 
-## UTR 영상과 사진 업데이트
+## Under The Rooftop 영상과 사진 업데이트
 
-[UTR 페이지](https://winoise.github.io/devlog/portfolio/utr/#video)에 현재 올라간 영상은 설명용 모형으로 제작한 기술 해설입니다. 플레이 촬영본을 올릴 때는 다음 순서로 변경합니다.
+[Under The Rooftop 페이지](https://winoise.github.io/devlog/portfolio/utr/#video)에 현재 올라간 영상은 설명용 모형으로 제작한 기술 해설입니다. 플레이 촬영본을 올릴 때는 다음 순서로 변경합니다.
 
 1. [assets/portfolio](assets/portfolio)에 공개할 MP4 영상과 사진을 추가합니다. 파일명을 새로 지정하면 기존 기술 자료를 보존할 수 있습니다.
 2. [_data/utr.yml](_data/utr.yml)에서 영상과 포스터 경로, 제목, 설명을 수정합니다. 사진만 추가할 때는 `screenshots: []` 부분만 아래 형식으로 바꿉니다. 사진은 영상 아래에 표시되며 클릭하면 확대됩니다.
@@ -13,7 +13,7 @@
 ```yaml
 video: /assets/portfolio/gameplay.mp4
 poster: /assets/portfolio/gameplay.webp
-title: UTR 전투 플레이
+title: Under The Rooftop 전투 플레이
 caption: 검과 총을 바꿔 가며 공격하는 실제 플레이 화면입니다.
 screenshots:
   - image: /assets/portfolio/sword.webp
@@ -22,7 +22,7 @@ screenshots:
     caption: 총을 장착하고 조준하는 장면
 ```
 
-기술 PDF는 [utr.pdf](assets/portfolio/utr.pdf)입니다. 페이지 수가 바뀌면 [portfolio/utr.html](portfolio/utr.html)의 링크 문구도 수정합니다. 본문 도해는 동작 원리 설명용이므로 촬영본과 별도로 관리합니다.
+상세 페이지 상단의 자료 링크는 [_data/projects.yml](_data/projects.yml)의 `resources`에서 관리합니다. 본문 도해는 동작 원리 설명용이므로 촬영본과 별도로 관리합니다.
 
 ## 글 추가
 

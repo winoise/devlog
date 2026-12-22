@@ -1,8 +1,29 @@
 ---
 layout: default
 ---
-<article class="project">
-  <a class="link" href="{{ '/portfolio/' | relative_url }}">← 전체 포트폴리오</a>
+{% assign systems_url = page.url | remove: 'cases/' %}
+{% assign cases_url = systems_url | append: 'cases/' %}
+{% assign overview = site.pages | where: 'url', systems_url | first %}
+{% assign project = site.data.projects | where: 'url', systems_url | first %}
+<article class="project" data-project="{{ page.project_name | escape }}">
+  <div class="project-nav">
+    <a class="link" href="{{ '/portfolio/' | relative_url }}">← 전체 포트폴리오</a>
+  </div>
+  <header class="case-intro">
+    <div class="case-header">
+      <div>
+        <p class="kicker">{{ overview.kicker | escape }}</p>
+        <h1>{{ overview.heading | default: overview.project_name | escape }}</h1>
+        <p class="case-meta">{{ overview.tech | default: project.stack | escape }}</p>
+        <p class="description">{{ overview.intro | default: overview.description | escape }}</p>
+        {% include project-actions.html %}
+      </div>
+      <figure class="mast-art{% if overview.model %} model{% endif %}">
+        <img src="{{ overview.cover | relative_url }}" width="{{ overview.image_width }}" height="{{ overview.image_height }}" alt="{{ overview.image_alt | escape }}" fetchpriority="high">
+        <figcaption>{{ overview.caption | escape }}</figcaption>
+      </figure>
+    </div>
+  </header>
   {{ content }}
 </article>
-{% if page.url == '/portfolio/utr/' %}{% include viewer.html %}{% endif %}
+{% if page.image_viewer %}{% include viewer.html %}{% endif %}
