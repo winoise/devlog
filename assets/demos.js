@@ -16,12 +16,12 @@
       ids:['weapons','abilities','layers','combat','combat','reactions']
     },
     mine: {
-      title:'지뢰를 설치하고 상대가 밟기까지',
+      title:'지뢰 스킬의 발동 순서',
       steps:[
-        ['설치','Gameplay Ability로 설치합니다. 설치자는 지뢰 위치와 남은 수, 재사용 대기 시간을 확인합니다.'],
-        ['대기','지뢰는 설치된 곳에서 기다립니다. 설치 시점에는 상대에게 피해를 주지 않습니다.'],
-        ['접촉','상대가 지뢰를 밟으면 발동합니다. Gameplay Cue로 지뢰가 튀어 오르는 동작을 보여 줍니다.'],
-        ['피격 효과','스턴과 지속 피해는 Gameplay Effect로 적용하고 시야 차단은 Gameplay Cue로 연출합니다.']
+        ['설치','설치한 위치에 아이콘이 나타납니다. 설치자는 남은 지뢰 수와 재사용 대기 시간을 확인할 수 있습니다.'],
+        ['대기','지뢰는 설치한 자리에 남아 있습니다. 아직 상대에게 스턴이나 피해를 주지 않습니다.'],
+        ['발동','상대가 지뢰를 밟으면 지뢰가 튀어 오르고, 밟은 플레이어의 시야가 가려집니다.'],
+        ['피격 효과','지뢰를 밟은 캐릭터는 스턴으로 움직임이 제한되고 일정 시간에 걸쳐 피해를 받습니다.']
       ]
     },
     serve: {
@@ -129,8 +129,8 @@
     select(0)
   }
   function angles(el,turn){
-    const title=turn?'조준과 몸의 방향 비교':'몸통과 무릎 아래의 경사 비교'
-    const labels=turn?['조준 방향','몸의 방향']:['몸통 아래','무릎 아래']
+    const title=turn?'조준과 몸의 방향 비교':'골반과 무릎 아래의 경사 비교'
+    const labels=turn?['조준 방향','몸의 방향']:['골반 아래','무릎 아래']
     const start=turn?[45,0]:[10,25]
     el.innerHTML='<h3>'+title+'</h3><div class="map"></div>'+
       labels.map((name,i)=>'<label class="axis">'+name+'<input type="range" min="'+(turn?-90:-25)+'" max="'+(turn?90:35)+'" step="5" value="'+start[i]+'"><output></output></label>').join('')+
@@ -141,22 +141,28 @@
     function draw(){
       const [a,b]=inputs.map(input=>Number(input.value))
       inputs.forEach(n=>{n.nextElementSibling.value=n.value+'°';n.setAttribute('aria-valuetext',n.value+'도')})
-      const diff=b-a
-      delta.textContent=(turn?'메시의 회전 보정':'무릎의 추가 회전')+'　'+b+'° − ('+a+'°) = '+diff+'°'
       if(turn){
+        delta.textContent='메시의 회전 보정　'+b+'° − ('+a+'°) = '+(b-a)+'°'
         map.innerHTML=diagram('위에서 본 조준 방향과 몸의 방향',
           '<circle cx="190" cy="98" r="69" fill="none" stroke="#425373" stroke-dasharray="4 5"/>'+
           '<g transform="rotate('+b+' 190 98)" fill="#f9bc64"><rect x="156" y="86" width="68" height="27" rx="11"/><circle cx="190" cy="97" r="17" stroke="#17213a" stroke-width="4"/><path d="M186 76V53H179L190 39L201 53H194V76Z"/></g>'+
           '<path d="M190 98V21m-8 10l8-10 8 10" transform="rotate('+a+' 190 98)" stroke="var(--accent)" stroke-width="5" fill="none"/>'+
           note(55,155,'조준 '+a+'°','var(--accent)')+note(325,155,'몸 '+b+'°','#ffc76a'))
       }else{
+        // ProneDegrees, single-axis pitch. The surface normal is (-sin θ, 0, cos θ).
+        const rad=Math.PI/180
+        const rootZ=Math.cos(a*rad),kneeZ=Math.cos(b*rad)
+        const pitch=rootZ>kneeZ ? Math.atan2(Math.sin(b*rad),rootZ)
+          : rootZ<kneeZ ? -Math.atan2(Math.sin(a*rad),kneeZ) : 0
+        const diff=Math.round(pitch/rad*10)/10
+        delta.textContent='무릎 보정각 (보간 전)　'+diff+'°'
         const y1=96+Math.tan(a*Math.PI/180)*100,y2=96-Math.tan(b*Math.PI/180)*100
-        map.innerHTML=diagram('두 구간의 기울기와 관절 각도',
+        map.innerHTML=diagram('골반과 무릎 아래의 지면 경사',
           '<path d="M30 '+y1+'H90L190 96L290 '+y2+'H350V178H30Z" fill="#283b55"/>'+
           '<path d="M30 '+y1+'H90L190 96L290 '+y2+'H350" fill="none" stroke="#5b7196" stroke-width="3"/>'+
-          '<path d="M90 '+(y1-15)+'L190 81L290 '+(y2-15)+'" stroke="var(--accent)" fill="none" stroke-width="9" stroke-linecap="round"/>'+
-          '<circle cx="190" cy="81" r="9" fill="#ffcc73" stroke="#17213a" stroke-width="3"/>'+
-          note(190,53,'무릎 '+diff+'°','#ffcc73')+note(72,Math.max(15,y1-32),'몸통')+note(311,Math.max(15,y2-32),'다리'))
+          '<path d="M90 '+y1+'L190 96" stroke="var(--accent)" stroke-width="5"/>'+
+          '<path d="M190 96L290 '+y2+'" stroke="#ffcc73" stroke-width="5"/>'+
+          note(88,Math.max(16,y1-18),'골반 아래','var(--accent)')+note(292,Math.max(16,y2-18),'무릎 아래','#ffcc73'))
       }
     }
     inputs.forEach(n=>n.addEventListener('input',draw))

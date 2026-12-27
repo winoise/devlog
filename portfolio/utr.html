@@ -4,11 +4,11 @@ project_name: Under The Rooftop
 image_viewer: true
 title: "Under The Rooftop · 캐릭터와 전투 시스템"
 permalink: /portfolio/utr/
-description: "플레이어의 전투와 애니메이션, 몬스터의 피격 반응과 AI를 설계하고 구현한 과정을 소개합니다."
+description: "UE5 리슨 서버 환경에서 GAS 기반 캐릭터 구조와 무기별 공격 입력을 정하고, 몬스터의 동작과 피격 판정이 어긋나는 문제를 찾아 판정 방식 변경을 결정했습니다."
 cover: "/assets/portfolio/under-the-rooftop.png"
 kicker: "캐릭터와 전투 시스템 · 개발 중"
-intro: "플레이어가 무기를 들고 공격하면 어떤 동작이 나오고, 맞은 몬스터는 어떻게 반응할까요? 입력부터 타격 판정, 몬스터의 다음 행동까지 제가 맡은 시스템을 순서대로 소개합니다."
-tech: "UE5 · C++ · GAS · ALS-Refactored"
+intro: "플레이어의 상태와 피해 관리에 GAS를 도입하고 무기별 공격 입력의 기본 구조를 정했습니다. 플레이 중 몬스터의 몸과 피격 판정이 어긋나는 문제를 발견해 판정 방식 변경을 결정했습니다."
+tech: "UE5 · C++ · GAS · ALS-Refactored · 리슨 서버"
 image_width: 1232
 image_height: 706
 image_alt: "Under The Rooftop의 생존자와 괴물들이 도시 옥상에서 대치하는 모습"
@@ -27,24 +27,29 @@ caption: "Under The Rooftop · 플레어비스"
 <div class="chapters">
 <section aria-labelledby="heading-system" class="chapter" id="system">
 <p class="topic">담당 범위</p>
-<h2 id="heading-system">입력부터 몬스터의 피격 반응까지</h2>
-<p>새 프로젝트를 시작하면서 플레이어의 기본 행동과 장비가 부여하는 공격 능력을 분리했습니다. 캐릭터는 입력에 따라 능력을 실행하고, 전투 시스템은 무기별로 타격을 판정한 뒤 피해를 계산합니다.</p>
+<h2 id="heading-system">제가 결정한 부분과 AI가 맡은 작업</h2>
+<p>2026년 8월부터 플레어비스에서 클라이언트 프로그래머로 일하고 있습니다. 저를 포함한 핵심 프로그래머 두 명이 별도 프로그래밍팀과 협업합니다.</p>
+<dl class="sequence">
+  <dt>캐릭터 구조</dt>
+  <dd>플레이어에 Gameplay Ability System(GAS)을 도입하기로 했습니다. 행동 상태는 게임플레이 태그로 공유하고, 피해도 GAS에서 관리하도록 방향을 정했습니다.</dd>
+  <dt>입력과 조작감</dt>
+  <dd><a class="inlink" href="#weapons">공격 입력과 무기별 능력을 분리</a>하자고 제안했습니다. 같은 애니메이션으로 <a class="inlink" href="#layers">전진 공격과 제자리 공격</a>을 비교했습니다.</dd>
+  <dt>판정 검수</dt>
+  <dd>플레이 중 피격 판정 영역을 표시해 동작과 어긋나는 순간을 찾았습니다. 대안의 처리 비용을 비교해 달라고 요청하고 변경을 승인한 뒤 2인 테스트에 참여했습니다.</dd>
+  <dt>AI 활용</dt>
+  <dd>전투 기능의 세부 설계와 코드 작성은 대부분 AI에 맡겼습니다. 구현과 검수, 테스트를 서로 다른 AI 세션으로 나눴고, 저는 플레이 결과와 측정 보고를 검토해 수정할 부분을 정했습니다.</dd>
+</dl>
+<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#hitbox">대표 사례 · 몬스터의 몸보다 앞에 있던 피격 판정 <span aria-hidden="true">→</span></a>
+<h3>공격 입력부터 몬스터의 피격 반응까지</h3>
+<p>무기를 장착하면 캐릭터가 해당 무기의 공격 능력을 얻습니다. 캐릭터의 현재 상태에 따라 공격 가능 여부가 결정됩니다. 공격이 적중하면 피해를 계산하고 몬스터의 <a class="inlink" href="#reactions">반응 프로필</a>에서 피격 동작을 고릅니다.</p>
 <div class="lab" id="combat-demo" data-demo="combat" hidden></div>
-
-<p><strong>언제 공격할 수 있는지</strong>는 상태 태그로, <strong>몸을 어떻게 움직일지</strong>는 애니메이션 커브로 조정하게 했습니다. 타격을 받은 몬스터의 동작은 기획자가 <a class="inlink" href="#reactions">반응 프로필</a>에서 설정할 수 있게 했습니다.</p>
 <figure class="media"><a aria-label="장비가 부여한 공격에서 발동 여부와 타격 검사를 거쳐 피격 반응까지 이어지는 구조 크게 보기" class="zoom" data-zoom="" href="{{ '/assets/portfolio/structure.webp' | relative_url }}" rel="noopener noreferrer" target="_blank"><img alt="장비가 부여한 공격에서 발동 여부와 타격 검사를 거쳐 피격 반응까지 이어지는 구조" decoding="async" height="1000" loading="lazy" src="{{ '/assets/portfolio/structure.webp' | relative_url }}" width="3000"/><span>확대 ↗</span></a><figcaption>플레이어와 BP 몬스터가 공격할 때의 처리 흐름입니다.</figcaption></figure>
-<div class="facts"><dl>
-<dt>소속</dt><dd>플레어비스 · <time datetime="2026-08">2026.08</time> · 재직 중</dd>
-<dt>개발팀</dt><dd>핵심 프로그래머 2명 · 별도 프로그래밍팀과 협업</dd>
-<dt>담당</dt><dd>GAS 기반 캐릭터 구조, 무기 교체, 전투와 피격 처리, 애니메이션 BP, 초기 AI와 보스 행동 확장</dd>
-<dt>제작 방식</dt><dd>GAS 구조는 제가 설계하고 구현에는 AI 코딩 도구를 활용했습니다. 애니메이터가 만든 클립은 각 상태에 맞게 선택하고 재생하도록 연결했습니다.</dd>
-</dl></div>
 </section>
 {% include utr-media.html %}
 <section aria-labelledby="heading-abilities" class="chapter" id="abilities">
 <p class="topic">캐릭터와 GAS</p>
 <h2 id="heading-abilities">상태 태그로 행동의 시작과 취소를 제어합니다</h2>
-<p>행동마다 <strong>시작을 막는 조건</strong>과 <strong>실행 도중 취소할 조건</strong>을 지정하고 싶었습니다. 그래서 Gameplay Ability System(GAS)을 선택하고 달리기와 공격을 각각 게임플레이 어빌리티(GA)로 만들었습니다.</p>
+<p>달리기와 공격은 각각 별도의 게임플레이 어빌리티입니다. 달리기 태그가 <strong>공격 입력 전부터 있었는지</strong>, <strong>공격 도중에 추가됐는지</strong>에 따라 처리 시점이 달라집니다.</p>
 <div class="compare" data-compare=""><div aria-label="달리기와 근접 약공격의 입력 순서" class="switches" hidden="" role="group"><button type="button">달리기 중 약공격</button><button type="button">약공격 중 달리기</button></div>
 <div aria-atomic="true" aria-live="polite" class="results"><div class="result" data-result="" id="order-0"><div class="model"><img alt="달리는 중에 약공격 입력을 받는 캐릭터" height="452" src="{{ '/assets/portfolio/sprint.webp' | relative_url }}" width="600"/></div>
 <div><small>달리기 태그가 이미 있음</small><h3>새 공격을 막습니다</h3>
@@ -53,15 +58,16 @@ caption: "Under The Rooftop · 플레어비스"
 <div><small>공격 중에 달리기 태그가 추가됨</small><h3>진행 중인 공격을 취소합니다</h3>
 <p>달리기가 시작되면 공격 어빌리티가 새로 붙은 태그를 감지해 취소를 요청합니다.</p></div></div></div></div>
 <p class="note">근접 약공격의 C++ 기본 설정을 설명하는 예시입니다. 그림은 두 번째 입력을 받기 직전의 자세입니다.</p>
-<h3>달리기 코드는 자신의 상태만 알립니다</h3>
-<p>달리기가 시작될 때 취소할 공격 목록을 달리기 쪽에 두면, 무기나 행동을 추가할 때마다 그 목록도 살펴봐야 합니다. 공격과 재장전이 각자 달리기 태그를 어떻게 처리할지 정하도록 했습니다.</p>
-<details><summary>리스폰 이후에도 기본 능력을 유지하는 구조</summary><div><p>플레이어는 리스폰 후에도 남는 <code>PlayerState</code>에 능력 관리 컴포넌트(ASC)를 두고 새 캐릭터를 실행 주체로 연결했습니다. 기본 능력의 부여 여부를 기록해 중복 등록을 막았습니다.</p>
+<h3>공격과 재장전이 달리기 상태를 확인하는 이유</h3>
+<p>달리기가 시작될 때 취소할 공격 목록을 달리기 쪽에 두면, 무기나 행동을 추가할 때마다 그 목록도 살펴봐야 합니다. 이 구조에서는 달리기가 자신의 상태를 태그로 알리고, 공격과 재장전이 각각 그 태그를 확인합니다.</p>
+<details><summary>리스폰 이후에도 기본 능력을 유지하는 구조</summary><div><p>플레이어는 리스폰 후에도 남는 <code>PlayerState</code>에 능력 관리 컴포넌트(ASC)를 두고 새 캐릭터를 실행 주체로 연결합니다. 기본 능력의 부여 여부를 기록해 중복 등록을 막습니다.</p>
 <p>새 캐릭터 연결 시 이동·사망 태그를 갱신하고 서버에서 속성과 장비 능력을 다시 확인합니다. BP 몬스터는 각 개체가 ASC를 직접 소유합니다.</p></div></details>
 </section>
 <section aria-labelledby="heading-weapons" class="chapter" id="weapons">
 <p class="topic">무기 교체</p>
-<h2 id="heading-weapons">기본 행동은 캐릭터에, 공격 능력은 장비에</h2>
-<p>무기는 사용할 공격 능력을 정합니다. 장착할 때 캐릭터에 해당 능력을 부여하고, 교체할 때는 <strong>이전 무기가 부여한 능력만</strong> 회수합니다. 기본 행동은 캐릭터에 남습니다.</p>
+<h2 id="heading-weapons">같은 공격 키로 검을 휘두르고 총을 쏘려면?</h2>
+<p>검을 들든 총을 들든 플레이어가 누르는 키는 같습니다. 저는 <strong>입력은 플레이어 쪽에 고정하고 무기가 바뀔 때 실행할 능력만 교체</strong>하자고 제안했습니다.</p>
+<p>장비를 바꾸면 이전 장비가 부여한 능력만 회수합니다. 새 장비가 부여한 능력에 입력 태그를 연결해 두면, 키를 눌렀을 때 해당 태그와 일치하는 능력을 찾을 수 있습니다.</p>
 <div class="compare" data-compare=""><div aria-label="장착한 무기" class="switches" hidden="" role="group"><button type="button">검 장착</button><button type="button">총 장착</button></div>
 <div aria-atomic="true" aria-live="polite" class="results"><div class="result" data-result="" id="gear-0"><div class="model"><img alt="검으로 베는 캐릭터" height="452" src="{{ '/assets/portfolio/swing.webp' | relative_url }}" width="600"/></div>
 <div><small>기본 능력 · 달리기 유지</small><h3>검이 부여하는 베기</h3>
@@ -69,35 +75,52 @@ caption: "Under The Rooftop · 플레어비스"
 <div class="result" data-result="" id="gear-1"><div class="model"><img alt="총을 장착한 캐릭터" height="452" src="{{ '/assets/portfolio/rifle.webp' | relative_url }}" width="600"/></div>
 <div><small>기본 능력 · 달리기 유지</small><h3>베기를 회수하고 사격을 부여</h3>
 <p>검이 부여한 능력만 식별자로 찾아 제거한 뒤, 총이 제공하는 사격을 새로 연결합니다. 달리기는 검의 목록에 없어 그대로 남습니다.</p></div></div></div></div>
-<p>같은 장비 데이터에서 새 능력의 입력 태그와 무기를 든 자세를 읽습니다. 자세가 지정되지 않은 장비라면 이전 자세를 지우고 기본 자세로 돌아갑니다.</p>
+<p>무기를 든 자세도 장비 데이터에서 읽습니다. 새 장비에 자세가 지정되지 않았다면 이전 무기의 자세를 지우고 기본 자세로 돌아갑니다.</p>
 <figure class="media"><a aria-label="교체할 무기의 능력과 유지할 기본 능력의 구분 크게 보기" class="zoom" data-zoom="" href="{{ '/assets/portfolio/equipment.webp' | relative_url }}" rel="noopener noreferrer" target="_blank"><img alt="교체할 무기의 능력과 유지할 기본 능력의 구분" decoding="async" height="1000" loading="lazy" src="{{ '/assets/portfolio/equipment.webp' | relative_url }}" width="3000"/><span>확대 ↗</span></a><figcaption>장비별로 기록한 핸들을 따라 공격 능력을 회수합니다.</figcaption></figure>
+<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#input">설계 판단 · 무기마다 키를 등록하는 방식을 바꾼 이유 <span aria-hidden="true">→</span></a>
 <a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#weapons">문제 해결 · 무기 교체 중 다른 슬롯을 선택하면? <span aria-hidden="true">→</span></a>
 </section>
 <section aria-labelledby="heading-layers" class="chapter" id="layers">
 <p class="topic">ALS-R과 파쿠르</p>
 <h2 id="heading-layers">이동과 공격 자세를 조합하는 애니메이션 레이어</h2>
-<p>프로젝트 II를 준비하며 <a class="inlink" href="{{ '/portfolio/animation/' | relative_url }}#choice">멀티플레이를 고려한 캐릭터 애니메이션 시스템</a>을 직접 구현했습니다. Under The Rooftop의 초기 개발을 앞당기기 위해 이 구현을 그대로 가져왔습니다.</p>
-<p>이동과 회전 처리를 재사용하면서 전투 방식에 맞는 동작을 곧바로 시험할 수 있었습니다. 그중 하나가 <strong>같은 공격 클립으로 전진 공격과 제자리 공격의 조작감을 비교</strong>한 작업입니다.</p>
+<p>보이저에서 설계한 이동·회전 구조를 바탕으로 퇴사 후 <a class="inlink" href="{{ '/portfolio/animation/' | relative_url }}#scope">캐릭터 애니메이션 개인 프로젝트</a>를 진행했습니다. 구현 과정 전반에 AI를 활용했고, 이때 만든 이동·회전 시스템을 Under The Rooftop에 적용했습니다.</p>
+<p>이동과 회전을 재사용하면서 <strong>같은 공격 클립으로 전진 공격과 제자리 공격의 조작감</strong>을 비교했습니다.</p>
 <h3>한 클립에서 이동과 다리 자세를 따로 조절했습니다</h3>
 <p>Sixze의 <a class="inlink" href="https://github.com/Sixze/ALS-Refactored" rel="noopener noreferrer" target="_blank">ALS-Refactored</a>에서 제공하는 부위별 레이어링을 활용해 자세가 섞이는 비중을 커브로 조절했습니다.</p>
 <figure class="media"><a aria-label="전진 공격과 다리 자세를 유지한 제자리 공격의 차이 크게 보기" class="zoom" data-zoom="" href="{{ '/assets/portfolio/layers.webp' | relative_url }}" rel="noopener noreferrer" target="_blank"><img alt="전진 공격과 다리 자세를 유지한 제자리 공격의 차이" decoding="async" height="1000" loading="lazy" src="{{ '/assets/portfolio/layers.webp' | relative_url }}" width="3000"/><span>확대 ↗</span></a><figcaption>같은 공격 클립에서 루트 모션 적용 여부와 부위별 레이어 비중을 다르게 설정했습니다.</figcaption></figure>
 <p><strong>전진 공격</strong>에서는 루트 모션의 이동과 전신 자세를 사용했습니다. <strong>제자리 공격</strong>에서는 전진 이동을 빼고 다리에 공격 자세가 섞이지 않게 조절했습니다. 상체와 골반의 베기 자세는 유지했습니다.</p>
-<h3>파쿠르를 GAS의 공격 규칙에 연결했습니다</h3>
-<p>장애물의 높이와 두께, 접근 거리, 착지 공간을 확인합니다. 건너편 공간이 막혀 있다면 그곳에 착지할 동작을 후보에서 제외합니다. 파쿠르가 시작되면 구르기와 공유하는 전신 동작 태그로 근접 공격을 막거나 취소합니다.</p>
+<h3>파쿠르 중에는 근접 공격을 어떻게 제한할까?</h3>
+<p>장애물의 높이와 두께, 접근 거리, 착지 공간을 확인합니다. 건너편 공간이 막혀 있다면 그곳에 착지할 동작을 후보에서 제외합니다. 파쿠르와 구르기는 각각 다른 태그를 쓰지만 둘 다 전신 동작에 속합니다. 근접 공격은 이 공통 분류를 확인해 새 공격을 막거나 진행 중인 공격의 취소를 요청합니다.</p>
 <details><summary>도약 경로와 착지 위치를 맞추는 방법</summary><div><p>클립에서 가장 높이 올라가는 시점을 기준으로 루트 모션 경로를 나눠 장애물 위의 정점과 실제 착지 지점에 맞춥니다.</p>
 <figure class="media"><a aria-label="장애물에 따라 달라지는 이동 경로와 전신 동작 중의 공격 규칙 크게 보기" class="zoom" data-zoom="" href="{{ '/assets/portfolio/vault.webp' | relative_url }}" rel="noopener noreferrer" target="_blank"><img alt="장애물에 따라 달라지는 이동 경로와 전신 동작 중의 공격 규칙" decoding="async" height="1000" loading="lazy" src="{{ '/assets/portfolio/vault.webp' | relative_url }}" width="3000"/><span>확대 ↗</span></a><figcaption>이동은 경로를 고르고 공격은 전신 동작 상태를 확인합니다.</figcaption></figure></div></details>
 </section>
 <section aria-labelledby="heading-combat" class="chapter" id="combat">
 <p class="topic">근접·원거리 전투</p>
-<h2 id="heading-combat">검과 총의 타격 판정과 공통 피해 계산</h2>
-<p>칼은 이전 프레임과 현재 프레임의 칼날 사이를 나눠 검사합니다. 총은 카메라에서 조준점을 구한 뒤 총구 바로 앞이 벽에 막혔는지 따로 확인합니다.</p>
-<p>두 공격 모두 맞은 대상과 충돌 정보를 얻으면 같은 처리로 넘깁니다. 이 지점에서 <strong>부위 배율과 피해 유형별 저항</strong>을 적용하므로, 배율이 달라져도 궤적 검사와 조준 코드를 각각 수정할 필요가 없습니다.</p>
+<h2 id="heading-combat">한 번 벤 적을 여러 번 감지하면?</h2>
+<p>검이 빠르게 움직일 때는 이전 프레임과 현재 프레임 사이에 칼날이 지나간 경로를 나눠 검사합니다. 같은 몬스터가 여러 지점에서 감지될 수 있어, 서버는 <strong>한 타격 판정 구간에서 이미 처리한 대상</strong>을 기록합니다. 다음 판정 구간이 열리면 기록을 비웁니다.</p>
+<div class="compare" data-compare>
+  <div class="switches" role="group" aria-label="같은 대상이 감지된 시점" hidden>
+    <button type="button">같은 판정 구간</button><button type="button">다음 판정 구간</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div id="hit-same-window" data-result><h3>예시 1 · 한 번의 베기에서 A → A → B</h3><p>몬스터 A가 두 번 감지돼도 두 번째 감지는 건너뜁니다. <strong>A와 B는 각각 한 번씩</strong> 피해를 받습니다.</p></div>
+    <div id="hit-new-window" data-result><h3>예시 2 · 다음 베기에서 다시 A</h3><p>새 판정 구간에서는 이전 기록이 초기화됩니다. 첫 베기에 맞았던 <strong>몬스터 A도 다시 피해를 받을 수 있습니다.</strong></p></div>
+  </div>
+</div>
+<h3>몬스터가 화면에 보이는 위치에서 맞는지 확인하기</h3>
+<p>칼날의 궤적이 정확해도 맞는 쪽의 판정 영역이 몸에서 벗어나면 결과가 달라집니다. 제가 직접 <a class="inlink" href="{{ '/portfolio/utr/cases/' | relative_url }}#hitbox">판정 영역을 켜고 확인한 장면</a>에서는 몬스터가 상체만 움직이는데 몸통 판정은 앞으로 나갔습니다.</p>
+<p>변경한 방식은 공격 판정이 필요한 순간에 몬스터의 현재 뼈 위치를 확인해 판정 영역을 맞춥니다. 뼈 정보가 너무 오래된 경우에는 기존 방식의 결과를 유지합니다.</p>
+<h3>공격한 플레이어의 화면과 서버의 역할</h3>
+<p>리슨 서버에 접속한 플레이어가 검을 휘두르면, 해당 클라이언트는 적중을 예측해 타격 피드백을 먼저 줄 수 있습니다. 이 예측만으로 대상의 체력을 깎지는 않습니다. <strong>실제 피해는 서버가 판정해 적용합니다.</strong></p>
+<h3>조준점이 보여도 총구가 막혀 있다면?</h3>
+<p>사격은 카메라 시선으로 조준점을 찾습니다. 총구 앞 가림 검사가 켜져 있으면 총구에서 조준점 방향으로 가까운 구간을 다시 검사합니다. 조준한 적보다 앞에 다른 물체가 걸리면 그 물체를 맞힌 것으로 처리합니다.</p>
+<p>검과 총은 대상을 찾는 방법이 다르지만, 명중 후에는 <strong>부위별 배율과 피해 유형별 저항</strong>을 반영하는 공통 피해 계산을 거칩니다.</p>
 <details><summary>두 공격의 판정과 피해 처리 그림 보기</summary><div><figure class="media compact"><a aria-label="칼날의 궤적 검사와 총구 앞 가림 검사가 공통 피해 처리로 이어지는 과정 크게 보기" class="zoom" data-zoom="" href="{{ '/assets/portfolio/combat.webp' | relative_url }}" rel="noopener noreferrer" target="_blank"><img alt="칼날의 궤적 검사와 총구 앞 가림 검사가 공통 피해 처리로 이어지는 과정" decoding="async" height="2000" loading="lazy" src="{{ '/assets/portfolio/combat.webp' | relative_url }}" width="2000"/><span>확대 ↗</span></a><figcaption>충돌 정보가 모이는 지점부터 피해 계산을 공유합니다.</figcaption></figure></div></details>
 </section>
 <section aria-labelledby="heading-reactions" class="chapter" id="reactions">
 <p class="topic">몬스터 히트 리액션</p>
 <h2 id="heading-reactions">기획자가 직접 조정하는 몬스터 반응 프로필</h2>
-<p><strong>반응 프로필</strong>은 피격 조건과 그때 실행할 동작을 한 줄씩 짝지은 몬스터별 규칙표입니다. 기획자가 이 표를 편집해 같은 공격에 한 몬스터는 움찔하면서 공격을 이어 가고, 다른 몬스터는 공격을 끊고 물러나도록 설정할 수 있게 했습니다.</p>
+<p>맞은 부위와 피해 유형, 누적 피해에 따라 기획자가 직접 몬스터의 반응을 조정할 수 있도록 요청했습니다. <strong>반응 프로필</strong>은 피격 조건과 그때 실행할 동작을 한 줄씩 짝지은 몬스터별 규칙표입니다. 기획자가 이 표를 편집해 같은 공격에 한 몬스터는 움찔하면서 공격을 이어 가고, 다른 몬스터는 공격을 끊고 물러나도록 설정할 수 있습니다.</p>
 <p>기획자는 맞은 부위, 공격 방향, 무기 특성, 부위별 누적 피해 등을 조건으로 지정합니다. 각 규칙에는 몸의 반응과 재생할 애니메이션, 진행 중인 공격을 끊을지를 설정합니다. 서버는 위에서부터 읽어 <strong>조건을 모두 만족하는 첫 번째 규칙</strong>을 고릅니다.</p>
 
 <div class="compare reaction-demo" data-compare>
@@ -127,12 +150,12 @@ caption: "Under The Rooftop · 플레어비스"
 <p>서버에서 맞은 부위별로 피해를 누적하고 반응을 결정합니다. 클라이언트는 서버가 전달한 반응 정보를 바탕으로 애니메이션을 재생합니다. 움찔하는 동작은 이동 자세 위에 겹쳐 재생하고, 뒤로 물러나거나 넘어질 때는 전신 동작을 사용합니다.</p>
 <p>짧은 시간에 여러 발을 맞으면 피해는 매번 더하되 동작은 하나로 묶을 수 있습니다. 이미 전신 동작이 진행 중일 때는 그보다 우선순위가 높은 반응만 끼어들 수 있습니다.</p>
 <a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#reactions">문제 해결 · 머리 전용 규칙이 선택되지 않는 이유 <span aria-hidden="true">→</span></a>
-<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#multi-hit">문제 해결 · 여러 발 중 어느 타격의 방향을 쓸까? <span aria-hidden="true">→</span></a>
+<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#multi-hit">기술 해설 · 여러 발 중 어느 타격의 방향을 쓸까? <span aria-hidden="true">→</span></a>
 </section>
 <section aria-labelledby="heading-monster" class="chapter" id="monster">
 <p class="topic">몬스터 AI</p>
 <h2 id="heading-monster">대상 선택과 공격 실행, 보스의 추격 행동</h2>
-<p>초기에는 몬스터가 <strong>누구를 쫓고 언제 공격할지</strong> 결정하는 행동 트리를 만들었습니다. 이후 팀이 공통 AI로 전환하면서 소음 인지 처리에 참여하고 블루프린트(BP) 보스의 추격과 복귀 행동을 확장했습니다.</p>
+<p>초기에는 몬스터가 <strong>누구를 쫓고 언제 공격할지</strong> 결정하는 행동 트리를 사용했습니다. 이후 팀이 공통 AI로 전환하면서 소음 인지와 블루프린트(BP) 보스의 추격·복귀 기능을 연결했습니다.</p>
 
 <h3>초기 구현 · 행동 트리와 GAS</h3>
 <dl class="sequence">
@@ -145,17 +168,20 @@ caption: "Under The Rooftop · 플레어비스"
 </dl>
 
 <h3>공통 AI 도입 이후 · 소음 인지와 보스 행동</h3>
-<p>동료가 구현한 공통 AI 덕분에 VAT형과 BP형 몬스터가 같은 기준으로 추격과 공격을 판단합니다. 저는 이 구조를 활용해 전투 중인 보스가 플레이어를 잠시 시야에서 놓쳐도 추격을 이어 가도록 했습니다.</p>
+<p>동료가 구현한 공통 AI가 추격과 공격을 판단합니다. 저는 보스가 좁은 문 앞에서 추격을 멈추지 않도록 기존의 몸을 숙이는 동작을 활용하자고 제안했습니다. 공통 AI에 보스 전용 조건을 계속 추가하는 대신 별도 기능으로 분리하는 방안을 검토해 달라고 요청했습니다.</p>
 <dl class="sequence">
+  <dt>공격 예고</dt>
+  <dd>돌진 직전의 동작은 플레이어에게 공격 시점을 알리는 연출입니다. 주변 몬스터를 불러오는 경보와 구분하고, 행동 흐름에서 따로 조정할 수 있도록 제안했습니다.</dd>
   <dt>소음 인지</dt>
   <dd>총성이나 발소리가 나면 거리와 벽에 따른 감쇠를 반영해 각 몬스터에게 들리는 소리의 세기를 계산합니다. 더 크게 들은 몬스터부터 소리 정보를 전달하고, 세기가 같으면 가까운 쪽을 우선합니다.</dd>
   <dt>보스 추격</dt>
-  <dd>전투 중 플레이어가 모퉁이를 돌아도 보스가 같은 층의 옆방까지 따라가도록 추격 유지 컴포넌트를 추가했습니다. 공통 AI가 판단하기 직전에 현재 대상의 위치와 시각을 마지막 목격 정보에 기록합니다.</dd>
+  <dd>추격 유지 조건을 만족하면 플레이어가 모퉁이를 돌아도 보스가 같은 층의 옆방까지 따라갈 수 있습니다. 공통 AI가 판단하기 직전에 현재 대상의 위치와 시각을 마지막 목격 정보에 기록합니다.</dd>
   <dt>추격 종료와 복귀</dt>
   <dd>대상이 계단 구역에 들어가거나 층을 벗어나면 위치 갱신을 멈춥니다. 보스가 복귀 중이거나 복귀 요청이 보류된 동안에도 추격 정보를 덮어쓰지 않습니다.</dd>
 </dl>
-<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#abilities">문제 해결 · 즉시 끝난 공격과 발동하지 않은 공격 구분하기 <span aria-hidden="true">→</span></a>
-<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#monster">문제 해결 · 이동 동작과 복귀 요청이 겹칠 때 <span aria-hidden="true">→</span></a>
+<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#monster">문제 해결 · 보스가 문을 통과하는 중에 추격이 끝나면? <span aria-hidden="true">→</span></a>
+<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#warning">문제 해결 · 돌진 예고와 경보 구분하기 <span aria-hidden="true">→</span></a>
+<a class="chapter-link" href="{{ '/portfolio/utr/cases/' | relative_url }}#abilities">기술 해설 · 즉시 끝난 공격과 발동하지 않은 공격 구분하기 <span aria-hidden="true">→</span></a>
 </section>
-<div class="next"><span>Under The Rooftop · 다음 페이지</span><a href="{{ '/portfolio/utr/cases/' | relative_url }}">문제 해결 사례 5개 보기 →</a></div>
+<div class="next"><span>Under The Rooftop · 다음 페이지</span><a href="{{ '/portfolio/utr/cases/' | relative_url }}">주요 사례 6개와 기술 해설 보기 →</a></div>
 </div></div>

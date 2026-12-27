@@ -369,6 +369,19 @@ body:has(.project) #view-image{height:calc(88dvh - 126px)}
 .reaction-demo p{color:#dae3f6}
 .reaction-demo [data-result] strong{display:block;color:var(--accent);margin-bottom:4px}
 .reaction-demo .switches{margin-bottom:14px}
+.hitbox-view{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px}
+.hitbox-view[hidden]{display:none}
+.hitbox-view svg{width:100%;height:auto;display:block}
+.hitbox-view p{color:#dae3f6}
+.hitbox-study figcaption{margin-top:16px;line-height:1.6}
+.chapter .qa-result{padding-left:16px;border-left:3px solid var(--accent);margin:22px 0}
+.chapter .qa-result strong{color:var(--accent);margin-right:8px}
+.contents .extra-topics{margin:20px 0 7px}
+@media(max-width:970px){
+ .hitbox-view{grid-template-columns:minmax(0,1fr);gap:16px}
+ .hitbox-view svg{max-width:440px;justify-self:center}
+ .contents .extra-topics{margin:8px 0 0}
+}
 .next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media(max-width:800px){

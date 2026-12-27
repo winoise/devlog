@@ -1,0 +1,62 @@
+<figure class="compare hitbox-study" data-compare>
+  <div class="switches" role="group" aria-label="피격 판정 방식" hidden>
+    <button type="button">기존 판정</button>
+    <button type="button">변경한 판정</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {% for state in (0..1) %}
+      {% if state == 0 %}
+        {% assign offset = 56 %}
+        {% assign color = '#ffb572' %}
+        {% assign label = '몸통보다 앞에 놓인 판정 캡슐' %}
+      {% else %}
+        {% assign offset = 0 %}
+        {% assign color = '#67e2c1' %}
+        {% assign label = '화면 속 몸통에 맞춘 판정 캡슐' %}
+      {% endif %}
+      <div class="hitbox-view" id="hitbox-pose-{{ state }}" data-result>
+        <svg viewBox="0 0 302 212" role="img" aria-label="{{ label }}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="mesh-grid-{{ state }}" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#8eabce" stroke-opacity=".13"/>
+            </pattern>
+          </defs>
+          <rect width="302" height="212" rx="10" fill="#142039"/>
+          <rect width="302" height="212" rx="10" fill="url(#mesh-grid-{{ state }})"/>
+          <path d="M21 188H281" stroke="#7487a6" stroke-width="1.5"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M111 114L84 142L63 181H76M128 60L160 87L195 75" stroke="#617595" stroke-width="13"/>
+            <path d="M113 117L148 138L136 180H153" stroke="#adbed7" stroke-width="14"/>
+            <path d="M114 112L127 67" stroke="#dbe6f5" stroke-width="30"/>
+            <path d="M126 66L145 42" stroke="#b0c5e0" stroke-width="12"/>
+            <circle cx="147" cy="40" r="14" fill="#dbe6f5"/>
+            <path d="M149 40L158 42" stroke="#324b6e" stroke-width="4"/>
+            <path d="M129 66L169 54L214 59" stroke="#b6c9e5" stroke-width="12"/>
+            <circle cx="219" cy="60" r="9" fill="#dfebfb"/>
+            <path d="M113 114L127 67" stroke="#40577c" stroke-width="3"/>
+            <g fill="#142039" stroke="#f8fbff" stroke-width="2">
+              <circle cx="113" cy="114" r="4"/><circle cx="127" cy="67" r="4"/>
+              <circle cx="148" cy="138" r="4"/><circle cx="169" cy="54" r="4"/>
+            </g>
+            <rect x="99" y="47" width="42" height="87" rx="21" transform="translate({{ offset }} 0) rotate(16 120 90)" fill="{{ color }}" fill-opacity=".19" stroke="{{ color }}" stroke-width="2.6"/>
+            <path d="M55 77H81L112 89" stroke="#e7eefb"/>
+            <path d="M{{ 140 | plus: offset }} 98L228 115H269" stroke="{{ color }}"/>
+          </g>
+          <g font-size="13" font-weight="700">
+            <text x="26" y="71" fill="#e7eefb">몸통</text>
+            <text x="272" y="132" fill="{{ color }}" text-anchor="end">판정 캡슐</text>
+          </g>
+        </svg>
+        <div>
+          <h3>{{ label }}</h3>
+          {% if state == 0 %}
+            <p>몬스터의 발은 제자리에 있고 상체만 움직입니다. 미리 계산한 판정 영역에는 전진 이동까지 반영돼 실제 몸통보다 앞에 놓입니다.</p>
+          {% else %}
+            <p>공격이 닿는 순간의 뼈 위치에 맞춰 판정 영역을 배치합니다. 상체만 움직인 경우에도 그 자세를 기준으로 몸통을 검사합니다.</p>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <figcaption>같은 자세에서 판정 위치가 달라지는 원리를 그린 모식도입니다.</figcaption>
+</figure>

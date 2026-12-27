@@ -4,6 +4,7 @@ project_name: 엎드리기
 title: "엎드리기"
 permalink: /portfolio/prone/
 description: "엎드린 채 뒤를 조준하면 캐릭터가 몸을 뒤집어 등을 바닥에 댑니다. 어느 방향을 조준하든 자세가 이어지고, 경사면에서는 손과 무릎까지 지형을 따라가도록 구현했습니다."
+intro: "엎드린 채 뒤를 조준하면 캐릭터가 몸을 뒤집어 등을 바닥에 댑니다. Blender에서 키프레임을 만들고 C++과 애니메이션 블루프린트로 자세 전환과 전신 IK를 혼자 구현했습니다."
 cover: "/assets/portfolio/prone.webp"
 kicker: "PRONE SYSTEM"
 image_width: 1823
@@ -27,6 +28,7 @@ caption: "엎드린 자세에서 등을 대고 누운 자세까지의 회전 과
       <h2 id="heading-scope">엎드리기 애니메이션부터 움직임 제어까지</h2>
       <div class="facts"><dl>
         <dt>기간</dt><dd>2021년 9월 · 약 1개월 · 개인 프로젝트</dd>
+        <dt>기여 범위</dt><dd>기능 설계부터 애니메이션 제작, 코드 작성까지 AI 도움 없이 단독으로 진행했습니다.</dd>
         <dt>애니메이션</dt><dd>언리얼 엔진 마네킹의 스켈레톤과 리깅을 사용해 Blender에서 엎드리기 동작을 직접 키프레임으로 만들었습니다.</dd>
         <dt>프로그래밍</dt><dd>C++과 애니메이션 블루프린트로 360도 자세 전환, 지형에 맞춘 전신 역운동학(IK), 공중 회피와 착지 전환을 구현했습니다.</dd>
       </dl></div>
@@ -56,9 +58,10 @@ caption: "엎드린 자세에서 등을 대고 누운 자세까지의 회전 과
 
       <dl class="sequence">
         <dt>골반과 척추</dt><dd>아래로 지면을 검사해 몸통 전체의 기울기를 정합니다.</dd>
-        <dt>무릎</dt><dd>몸통에서 구한 지면 방향을 기준으로 양 무릎 아래의 기울기를 각각 확인합니다.</dd>
-        <dt>손과 발</dt><dd>발은 무릎의 방향을 이어받아 맞추고, 손은 팔꿈치를 따로 계산하지 않고 지면에 맞춥니다.</dd>
+        <dt>무릎</dt><dd>골반 아래의 지면 법선을 기준으로 왼쪽과 오른쪽 무릎을 각각 보정합니다.</dd>
+        <dt>손과 발</dt><dd>양발은 각각 같은 쪽 무릎에서 읽은 법선을, 양손은 척추에서 읽은 법선을 기준으로 보정합니다.</dd>
       </dl>
+      <p><a class="inlink" href="https://github.com/ONrime/ProneSystem/blob/2764b31003a869eaa95a60a86ecbfb9f52ec3d22/Source/ProneSystem/Character_AnimInstance.cpp#L30-L46" target="_blank" rel="noopener noreferrer">C++에서 관절별 계산 순서 보기 ↗</a></p>
       <a class="chapter-link" href="{{ '/portfolio/prone/cases/' | relative_url }}#ik">문제 해결 · 굴곡진 바닥에서 무릎과 발을 어떻게 맞출까? <span aria-hidden="true">→</span></a>
     </section>
     <section class="chapter" id="dive" aria-labelledby="heading-dive">
@@ -66,7 +69,7 @@ caption: "엎드린 자세에서 등을 대고 누운 자세까지의 회전 과
       <h2 id="heading-dive">공중 회피에서 엎드리기까지 연결합니다</h2>
       <p>회피 입력을 받으면 이동 방향과 위쪽으로 캐릭터를 띄우고 카메라 거리를 조정합니다. 공중에서는 게임 시간의 흐름을 늦춰 조준하고 사격할 수 있게 했습니다.</p>
       <p>시간 배율은 서서히 원래 속도로 돌립니다. 캐릭터가 착지해 낙하 상태가 끝나는 순간 엎드리기로 전환해, 별도 입력 없이 바닥에서 조준을 이어 갈 수 있습니다.</p>
-      <p class="note">이 프로젝트에서 사용한 회전 보정은 이후 <a class="inlink" href="{{ '/portfolio/animation/' | relative_url }}#choice">캐릭터 애니메이션 프로젝트의 조준과 발 고정</a>을 설계할 때 출발점이 됐습니다.</p>
+      <p class="note"><a class="inlink" href="{{ '/portfolio/fps/' | relative_url }}#aim">2대2 멀티플레이 FPS</a>에서는 다른 플레이어에게도 조준 방향이 보이도록 상체 각도를 동기화했습니다.</p>
     </section>
     <div class="next"><span>엎드리기 · 다음 페이지</span><a href="{{ '/portfolio/prone/cases/' | relative_url }}">문제 해결 사례 2개 보기 →</a></div>
   </div>

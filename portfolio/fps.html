@@ -1,0 +1,90 @@
+---
+layout: default
+title: "2대2 멀티플레이 FPS"
+permalink: /portfolio/fps/
+description: "UE4와 C++로 직접 만든 2대2 FPS입니다. 조준 회전 동기화, 팀별 승패 판정, Steam 세션 접속 흐름을 공개 코드와 함께 소개합니다."
+---
+{% assign repo = 'https://github.com/ONrime/Portfolio_FPS_Multi/blob/c6ffca94f2ae6fb14e913e21d42ebda35872e25f/' %}
+{% assign source = repo | append: 'Source/Dalos/' %}
+<article class="project">
+  <div class="project-nav"><a class="link" href="{{ '/portfolio/' | relative_url }}#history">← 경력과 작업</a></div>
+  <header class="case-header">
+    <div>
+      <p class="kicker">MULTIPLAYER FPS</p>
+      <h1>2대2 멀티플레이 FPS</h1>
+      <p class="case-meta">UE4 · C++ · Online Subsystem Steam</p>
+      <p class="description">두 명씩 팀을 이뤄 라운드 승수를 겨루는 개인 프로젝트입니다. 다른 플레이어에게 보이는 조준 자세부터 팀별 승패 판정, 세션 생성과 참가까지 혼자 구현했습니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/watch?v=EwBaZl30Kxo" target="_blank" rel="noopener noreferrer">시연 영상 ↗</a>
+        <a class="btn ghost" href="https://github.com/ONrime/Portfolio_FPS_Multi" target="_blank" rel="noopener noreferrer">GitHub 소스 ↗</a>
+      </div>
+    </div>
+    <figure class="mast-art">
+      <svg viewBox="0 0 364 220" width="100%" role="img" aria-label="수평인 캐릭터 기준선과 위로 30도 기울어진 조준선 사이의 각도를 상체에 반영하는 예시">
+        <defs>
+          <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#33425e" fill="none"/></pattern>
+        </defs>
+        <rect width="364" height="220" rx="12" fill="#141f36"/>
+        <rect width="364" height="220" rx="12" fill="url(#grid)"/>
+        <path d="M38 195H324" stroke="#556780" stroke-width="2"/>
+        <g fill="none" stroke="#9cafd2" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M92 144L65 187M92 144L125 187M92 144V95"/>
+          <path d="M92 99L119 119L149 80" stroke-width="10"/>
+        </g>
+        <circle cx="92" cy="70" r="16" fill="#d8e6ff"/>
+        <path d="M92 111H324" stroke="#ffc76a" stroke-width="2" stroke-dasharray="5 4"/>
+        <path d="M92 111L252 18.62" stroke="#68e6cd" stroke-width="2"/>
+        <path d="M113 99L176 62.5" stroke="#68e6cd" stroke-width="8"/>
+        <path d="M190 111A98 98 0 0 0 176.87 62" fill="none" stroke="#68e6cd" stroke-width="2"/>
+        <g fill="none" stroke="#68e6cd" stroke-width="2">
+          <circle cx="252" cy="18.62" r="9"/><path d="M237 18.62H267M252 4V33"/>
+        </g>
+        <g font-size="15" font-weight="700" fill="#68e6cd">
+          <text x="271" y="47">조준선</text><text x="199" y="89">+30°</text>
+          <text x="249" y="136" fill="#ffc76a">몸의 기준선</text>
+        </g>
+      </svg>
+      <figcaption>상체 각도 계산 예시 · 몸이 수평일 때 위로 30도 조준</figcaption>
+    </figure>
+  </header>
+  <div class="detail-grid">
+    <nav class="contents" aria-label="2대2 FPS 목차">
+      <p>직접 구현한 기능</p>
+      <a href="#aim">조준 방향 동기화</a>
+      <a href="#round">라운드 승패 판정</a>
+      <a href="#session">Steam 세션</a>
+      <a class="nav-top" href="#top">맨 위로</a>
+    </nav>
+    <div class="chapters">
+      <section class="chapter" id="aim" aria-labelledby="aim-title">
+        <p class="topic">01　/　조준 방향 동기화</p>
+        <h2 id="aim-title">상대가 위를 조준하면 내 화면에서도 총구가 들려야 합니다</h2>
+        <p>플레이어가 제자리에서 위층을 조준하면 몸이 바라보는 수평 방향은 그대로입니다. 상대의 화면에 이 차이가 보이도록 조준 회전을 전송하고, 몸을 기준으로 상체가 얼마나 기울어져야 하는지 계산했습니다.</p>
+        <dl class="sequence">
+          <dt>서버</dt><dd>캐릭터의 <code>Tick</code>에서 서버 권한을 확인하고 <code>GetControlRotation()</code>으로 현재 조준 방향을 읽습니다. <a class="inlink" href="{{ source }}Character/Private/Player/MultiPlayerBase.cpp#L372-L380" target="_blank" rel="noopener noreferrer">전송 코드 ↗</a></dd>
+          <dt>회전 전달</dt><dd><a class="inlink" href="{{ source }}Character/Public/Player/MultiPlayerBase.h#L396-L399" target="_blank" rel="noopener noreferrer">Unreliable 멀티캐스트 RPC ↗</a>로 회전값을 보냅니다. 수신한 캐릭터는 이 값을 <code>ControllerRot</code>에 저장합니다.</dd>
+          <dt>애니메이션</dt><dd>조준 회전에서 액터의 회전을 빼고 각도를 정규화합니다. 이 중 위아래 각도인 Pitch를 −90도에서 90도 사이로 제한해 <code>UpperPitch</code>에 반영합니다. <a class="inlink" href="{{ source }}Character/Private/Player/PlayerBody_AnimInstance.cpp#L22-L37" target="_blank" rel="noopener noreferrer">상체 각도 계산 ↗</a></dd>
+        </dl>
+        <p class="note">이 구현은 매 틱 회전값을 전송합니다. 인원이 늘어날 때는 회전 변화가 작은 동안 전송을 줄이는 방법과 원격 화면에서의 보간을 함께 검토할 수 있습니다.</p>
+      </section>
+      <section class="chapter" id="round" aria-labelledby="round-title">
+        <p class="topic">02　/　라운드 승패 판정</p>
+        <h2 id="round-title">마지막 한 명이 쓰러지면 상대 팀의 승수를 올립니다</h2>
+        <p>서버의 게임 모드가 팀별 생존 인원을 관리합니다. 예를 들어 레드 팀 한 명이 탈락하면 남은 인원이 2명에서 1명으로 줄고 라운드는 계속됩니다. 마지막 한 명까지 탈락하면 블루 팀의 누적 승수에 1을 더합니다.</p>
+        <p>누적 승수가 목표에 도달하면 최종 승리 팀을 정합니다. 각 플레이어 컨트롤러에 양 팀의 승수와 승리 팀 정보를 전달해 결과 화면에 표시합니다.</p>
+        <p><a class="inlink" href="{{ source }}Stage/TwoVersus/Private/TwoVersus_GameMode.cpp#L114-L174" target="_blank" rel="noopener noreferrer">팀별 생존 인원과 승패 처리 코드 ↗</a></p>
+      </section>
+      <section class="chapter" id="session" aria-labelledby="session-title">
+        <p class="topic">03　/　Steam 세션</p>
+        <h2 id="session-title">방을 검색하고 선택한 세션에 접속하기</h2>
+        <p>프로젝트의 <a class="inlink" href="{{ repo }}Config/DefaultEngine.ini#L25-L37" target="_blank" rel="noopener noreferrer">온라인 서비스 설정 ↗</a>에 Steam을 지정했습니다. 게임 인스턴스에서 세션 인터페이스를 얻고 생성, 검색, 참가 요청의 완료 콜백을 등록했습니다.</p>
+        <dl class="sequence">
+          <dt>생성</dt><dd>호스트가 공개 접속 인원과 세션 설정을 지정해 <a class="inlink" href="{{ source }}Game/Private/GameInfo_Instance.cpp#L172-L195" target="_blank" rel="noopener noreferrer">CreateSession ↗</a>을 호출합니다.</dd>
+          <dt>검색과 참가</dt><dd>검색 결과에서 사용자가 선택한 항목을 <a class="inlink" href="{{ source }}Game/Private/GameInfo_Instance.cpp#L338-L345" target="_blank" rel="noopener noreferrer">JoinSession ↗</a>에 전달합니다.</dd>
+          <dt>화면 이동</dt><dd>참가 완료 콜백에서 세션 이름으로 접속 주소를 얻고 플레이어 컨트롤러의 <a class="inlink" href="{{ source }}Game/Private/GameInfo_Instance.cpp#L106-L122" target="_blank" rel="noopener noreferrer">ClientTravel ↗</a>을 호출합니다.</dd>
+        </dl>
+      </section>
+      <div class="next"><span>다른 단독 구현 프로젝트</span><a href="{{ '/portfolio/prone/' | relative_url }}">엎드리기 · 360도 자세 전환과 전신 IK →</a></div>
+    </div>
+  </div>
+</article>

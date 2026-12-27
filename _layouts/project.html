@@ -15,7 +15,7 @@ layout: default
         <p class="kicker">{{ overview.kicker | escape }}</p>
         <h1>{{ overview.heading | default: overview.project_name | escape }}</h1>
         <p class="case-meta">{{ overview.tech | default: project.stack | escape }}</p>
-        <p class="description">{{ overview.intro | default: overview.description | escape }}</p>
+        <p class="description">{{ page.intro | default: overview.intro | default: overview.description | escape }}</p>
         {% include project-actions.html %}
       </div>
       <figure class="mast-art{% if overview.model %} model{% endif %}">
